@@ -1,162 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:paddingTop="10dp"
-    tools:context=".MainActivity">
+    android:fillViewport="true">
 
     <LinearLayout
-        android:id="@+id/container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="10dp" >
-
-        <TextView
-            android:id="@+id/coma_phone_header"
-            android:textAppearance="@style/TextAppearance.AppCompat.Headline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/coma_phone_header" />
-
-        <TextView
-            android:id="@+id/missing_support_magnetometer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/missing_support_magnetometer"
-            android:layout_gravity="center" />
-
-        <TextView
-            android:id="@+id/missing_support_android_9"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/missing_support_android_9"
-            android:layout_gravity="center" />
+        android:padding="16dp">
 
         <LinearLayout
-            android:id="@+id/answer_holder"
+            android:id="@+id/pin_setup_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="10dp" >
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/answer_holder_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/answer_holder"
-                android:layout_gravity="center"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp" />
-
-            <CheckedTextView
-                android:id="@+id/feature_answer"
+                android:id="@+id/pin_setup_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkMark="@drawable/checkbox"
-                android:gravity="center_vertical"
-                android:text="@string/feature_coma_phone"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text="@string/pin_setup_title" />
 
-            <CheckedTextView
-                android:id="@+id/feature_answer_all_angles"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkMark="@drawable/checkbox"
-                android:layout_gravity="center_vertical"
-                android:text="@string/feature_answer_all_angles"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
+                android:layout_marginTop="8dp"
+                android:text="@string/pin_setup_explanation" />
+
+            <EditText
+                android:id="@+id/pin_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/pin_hint"
+                android:inputType="numberPassword" />
+
+            <EditText
+                android:id="@+id/pin_confirm_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/pin_confirm_hint"
+                android:inputType="numberPassword" />
+
+            <Button
+                android:id="@+id/pin_save_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/pin_save" />
+
+            <Button
+                android:id="@+id/pin_cancel_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                android:text="@string/cancel" />
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/decline_holder"
+            android:id="@+id/main_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="10dp" >
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_autoanswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setting_autoanswer" />
 
             <TextView
-                android:id="@+id/decline_holder_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/decline_holder"
-                android:layout_gravity="center"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
-
-            <CheckedTextView
-                android:id="@+id/feature_decline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkMark="@drawable/checkbox"
-                android:text="@string/feature_flip_over_to_decline"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
-        </LinearLayout>
+                android:layout_marginTop="16dp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:text="@string/setting_answer_mode" />
 
-        <LinearLayout
-            android:id="@+id/behaviour_holder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="10dp" >
+            <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/radio_approved_only"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_answer_mode_approved" />
+
+                <RadioButton
+                    android:id="@+id/radio_everyone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_answer_mode_everyone" />
+            </RadioGroup>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_nextspk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_nextspk" />
 
             <TextView
-                android:id="@+id/behaviour_header_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/select_behaviour"
-                android:layout_gravity="center"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"/>
-
-            <CheckedTextView
-                android:id="@+id/behaviour_beep"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkMark="@drawable/checkbox"
-                android:gravity="center_vertical"
-                android:text="@string/behaviour_beep"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
+                android:layout_marginTop="24dp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:text="@string/approved_numbers_title" />
 
-            <CheckedTextView
-                android:id="@+id/behaviour_vibrate"
+            <TextView
+                android:id="@+id/approved_list_empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checkMark="@drawable/checkbox"
-                android:gravity="center_vertical"
-                android:text="@string/behaviour_vibrate"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:minHeight="48dp"/>
+                android:layout_marginTop="4dp"
+                android:text="@string/approved_numbers_empty" />
+
+            <LinearLayout
+                android:id="@+id/approved_list_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <EditText
+                android:id="@+id/number_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/approved_numbers_add_hint"
+                android:inputType="phone" />
+
+            <Button
+                android:id="@+id/add_number_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/approved_numbers_add" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/sms_commands_hint" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/test_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/start_test"
-            android:visibility="gone"/>
-
-        <TextView
-            android:id="@+id/debug_log"
-            android:inputType="none"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"/>
     </LinearLayout>
-
 </ScrollView>
