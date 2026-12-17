@@ -2,7 +2,10 @@
     <string name="app_name">Écoute-bébé Ambre</string>
 
     <!-- Permissions -->
-    <string name="permissions_needed">L\'Écoute-bébé Ambre ne peut pas fonctionner sans les permissions téléphone, réponse aux appels et SMS.</string>
+    <string name="permissions_needed">Permissions manquantes</string>
+    <string name="permissions_restricted_message">L\'Écoute-bébé Ambre ne peut pas fonctionner sans les permissions téléphone, réponse aux appels et SMS.\n\nSi une permission est marquée « Restreinte » (apps installées hors store sur Android 13+), ouvrez les Réglages système → Applications → Écoute-bébé Ambre, appuyez sur le menu ⋮ et choisissez « Autoriser les paramètres restreints », puis accordez les permissions.\n\nSi l\'app vient d\'être installée depuis un APK, vérifiez qu\'il ne s\'agit pas d\'une réinstallation par-dessus une signature différente.</string>
+    <string name="retry">Réessayer</string>
+    <string name="close">Fermer</string>
 
     <!-- PIN setup -->
     <string name="pin_setup_title">Bienvenue dans l\'Écoute-bébé Ambre</string>

@@ -117,8 +117,13 @@ class MainActivity : AppCompatActivity() {
         permissionRequestHandled = true
 
         if (grantResults.any { it != PackageManager.PERMISSION_GRANTED }) {
-            Toast.makeText(this, R.string.permissions_needed, Toast.LENGTH_LONG).show()
-            finish()
+            AlertDialog.Builder(this)
+                .setTitle(R.string.permissions_needed)
+                .setMessage(R.string.permissions_restricted_message)
+                .setPositiveButton(R.string.retry) { _, _ -> requestPermissions() }
+                .setNegativeButton(R.string.close) { _, _ -> finish() }
+                .setCancelable(false)
+                .show()
         }
     }
 

@@ -2,7 +2,10 @@
     <string name="app_name">Ambre Baby Monitor</string>
 
     <!-- Permissions -->
-    <string name="permissions_needed">Ambre Baby Monitor cannot work without the phone, call answering and SMS permissions.</string>
+    <string name="permissions_needed">Missing permissions</string>
+    <string name="permissions_restricted_message">Ambre Baby Monitor cannot work without the phone, call answering and SMS permissions.\n\nIf a permission is marked as \"Restricted\" (Android 13+ side-loaded apps), open system Settings → Apps → Ambre Baby Monitor, tap the ⋮ menu and choose \"Allow restricted settings\", then grant the permissions.\n\nIf the app was just installed from an APK, make sure it is not a re-install over a different signature.</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
 
     <!-- PIN setup -->
     <string name="pin_setup_title">Welcome to Ambre Baby Monitor</string>
