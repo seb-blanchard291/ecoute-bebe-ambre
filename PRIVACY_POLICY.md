@@ -1,7 +1,11 @@
 # Privacy Policy
 
-Coma Phone does not collect or transmit any personal information. We require the following permissions:
+Ambre Baby Monitor does not collect or transmit any personal information. All settings (PIN hash, approved numbers, toggles) are stored locally on the device, in the app's private storage.
 
-`READ_PHONE_STATE`: This permission is required to detect an incoming call being received. It is not used for any other purpose.  
-`ANSWER_PHONE_CALLS`: This permission is required to be able to answer an incoming phone call when you hold the app to your ear.  
-`FOREGROUND_SERVICE`: This permission is required to be able to read sensor data on Android 9 and newer during an incoming call, so that it can be detected when the phone is near your ear.
+We require the following permissions:
+
+`READ_PHONE_STATE`: This permission is required to detect incoming calls and identify the calling number so it can be compared with the approved numbers list.
+`ANSWER_PHONE_CALLS`: This permission is required to automatically answer an incoming phone call.
+`RECEIVE_SMS`: This permission is required to receive the SMS commands (PIN + command).
+`SEND_SMS`: This permission is required to reply to the SMS commands (HELP, LIST, STATUS, confirmations).
+`MODIFY_AUDIO_SETTINGS`: This permission is required to turn the speakerphone on and off during a call.

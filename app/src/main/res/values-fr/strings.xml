@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">Écoute-bébé Ambre</string>
+
+    <!-- Permissions -->
+    <string name="permissions_needed">Permissions manquantes</string>
+    <string name="permissions_restricted_message">L\'Écoute-bébé Ambre ne peut pas fonctionner sans les permissions téléphone, réponse aux appels et SMS.\n\nSi une permission est marquée « Restreinte » (apps installées hors store sur Android 13+), ouvrez les Réglages système → Applications → Écoute-bébé Ambre, appuyez sur le menu ⋮ et choisissez « Autoriser les paramètres restreints », puis accordez les permissions.\n\nSi l\'app vient d\'être installée depuis un APK, vérifiez qu\'il ne s\'agit pas d\'une réinstallation par-dessus une signature différente.</string>
+    <string name="retry">Réessayer</string>
+    <string name="close">Fermer</string>
+
+    <!-- PIN setup -->
+    <string name="pin_setup_title">Bienvenue dans l\'Écoute-bébé Ambre</string>
+    <string name="pin_setup_explanation">Choisissez un code PIN secret. Il protège les commandes SMS : tout SMS envoyé à ce téléphone doit commencer par ce PIN pour être exécuté (syntaxe : PIN COMMANDE [arguments]).</string>
+    <string name="pin_change_title">Changer le PIN</string>
+    <string name="pin_hint">PIN (au moins 4 caractères)</string>
+    <string name="pin_confirm_hint">Confirmer le PIN</string>
+    <string name="pin_save">Enregistrer</string>
+    <string name="pin_too_short">Le PIN doit contenir au moins 4 caractères.</string>
+    <string name="pin_mismatch">Les deux PIN ne correspondent pas.</string>
+    <string name="pin_saved">PIN enregistré.</string>
+    <string name="cancel">Annuler</string>
+
+    <!-- Main settings -->
+    <string name="setting_autoanswer">Décrochage automatique des appels</string>
+    <string name="setting_answer_mode">Quels appels entrants sont décrochés automatiquement</string>
+    <string name="setting_answer_mode_approved">Numéros approuvés uniquement</string>
+    <string name="setting_answer_mode_everyone">Tous les numéros</string>
+    <string name="setting_nextspk">Haut-parleur pour le prochain appel</string>
+
+    <!-- Approved numbers -->
+    <string name="approved_numbers_title">Numéros approuvés</string>
+    <string name="approved_numbers_empty">Aucun numéro approuvé pour l\'instant. Les numéros approuvés sont ceux dont les appels sont décrochés automatiquement lorsque le décrochage automatique est activé.</string>
+    <string name="approved_numbers_add_hint">Numéro à ajouter</string>
+    <string name="approved_numbers_add">Ajouter</string>
+    <string name="remove">Retirer</string>
+    <string name="invalid_number">Numéro invalide.</string>
+
+    <!-- SMS commands hint -->
+    <string name="sms_commands_hint">Commandes à distance par SMS (syntaxe : PIN COMMANDE [arguments]) : HELP, SPK ON/OFF, NEXTSPK ON/OFF, ADD numéro, REMOVE numéro, LIST, STATUS, AUTOANSWER ON/OFF, ENROLL. Tout numéro connaissant le PIN peut exécuter une commande, y compris ENROLL pour s\'approuver lui-même pour les appels.</string>
+
+    <!-- SMS replies -->
+    <string name="sms_help">Commandes (syntaxe : PIN COMMANDE [arguments]) :\nHELP — cette aide\nSPK ON/OFF — haut-parleur de l\'appel en cours\nNEXTSPK ON/OFF — haut-parleur du prochain appel\nADD numéro — approuver un numéro\nREMOVE numéro — retirer un numéro\nLIST — liste des numéros approuvés\nSTATUS — batterie, réseau, état de l\'app\nAUTOANSWER ON/OFF — décrochage automatique\nENROLL — approuver le numéro expéditeur</string>
+    <string name="sms_unknown_command">Commande inconnue : %1$s. Envoyez PIN HELP pour la liste.</string>
+    <string name="sms_invalid_argument">Utilisation invalide. Attendu : %1$s</string>
+    <string name="sms_not_in_call">Aucun appel en cours ; le réglage du haut-parleur ne s\'applique que pendant un appel.</string>
+    <string name="sms_spk_on">Haut-parleur activé pour l\'appel en cours.</string>
+    <string name="sms_spk_off">Haut-parleur désactivé pour l\'appel en cours.</string>
+    <string name="sms_nextspk_on">Le haut-parleur sera activé pour le prochain appel.</string>
+    <string name="sms_nextspk_off">Le haut-parleur ne sera pas activé pour le prochain appel.</string>
+    <string name="sms_added">Numéro %1$s ajouté aux numéros approuvés.</string>
+    <string name="sms_removed">Numéro %1$s retiré des numéros approuvés.</string>
+    <string name="sms_remove_failed">Impossible de retirer le numéro %1$s.</string>
+    <string name="sms_list_header">Numéros approuvés :</string>
+    <string name="sms_list_empty">Aucun numéro approuvé.</string>
+    <string name="sms_autoanswer_on">Décrochage automatique activé.</string>
+    <string name="sms_autoanswer_off">Décrochage automatique désactivé.</string>
+    <string name="sms_enrolled">Votre numéro %1$s est approuvé pour les appels décrochés automatiquement.</string>
+    <string name="sms_enroll_failed">Impossible d\'identifier votre numéro pour l\'approuver.</string>
+    <string name="sms_status">Batterie : %1$d%% (%2$s)\nRéseau : %3$s\nDonnées : %4$s\nDécrochage auto : %5$s (%6$s)\nHaut-parleur prochain appel : %7$s\nNuméros approuvés : %8$d</string>
+    <string name="sms_status_charging">en charge</string>
+    <string name="sms_status_on_battery">sur batterie</string>
+    <string name="sms_status_data_connected">connectées</string>
+    <string name="sms_status_data_disconnected">déconnectées</string>
+    <string name="sms_status_on">activé</string>
+    <string name="sms_status_off">désactivé</string>
+    <string name="sms_status_mode_approved">numéros approuvés uniquement</string>
+    <string name="sms_status_mode_all">tous les numéros</string>
+    <string name="sms_status_unknown_operator">inconnu</string>
+</resources>

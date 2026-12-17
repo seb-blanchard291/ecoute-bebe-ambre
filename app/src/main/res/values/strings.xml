@@ -1,41 +1,68 @@
 <resources>
-    <string name="app_name">Coma Phone</string>
-    <string name="permissions_needed">App can\'t work without these permission, sorry…</string>
-    <string name="coma_phone_header">Coma  Phone</string>
-    <string name="incoming_call_service">Incoming call service</string>
-    <string name="coma_phone_is_listening_to_sensor_data">Coma Phone is listening to sensor data</string>
-    <string name="privacy_policy">Privacy Policy</string>
-    <string name="could_not_bind_sensor">Failed registering sensors, your device may lack a proximity sensor or accelerometer. Coma Phone cannot continue.</string>
-    <string name="feature_coma_phone">Answer by holding your phone to your ear</string>
-    <string name="feature_flip_over_to_decline">Decline by putting your phone down screen-first</string>
-    <string name="test_result">Test result</string>
-    <string name="detected_coma_phone">Call pickup detected</string>
-    <string name="detected_flip_over">Call decline detected</string>
-    <string name="test_started">Test started</string>
-    <string name="enable_at_least_one_feature">Please enable at least one feature</string>
-    <string name="select_behaviour">Other settings</string>
-    <string name="behaviour_beep">Beep on incoming calls</string>
-    <string name="raise_enabled_key" translatable="false">raise_enabled_key</string>
-    <string name="flip_over_enabled_key" translatable="false">flip_over_enabled_key</string>
-    <string name="beep_behaviour_enabled_key" translatable="false">beep_behaviour_enabled_key</string>
-    <string name="vibrate_behaviour_enabled_key" translatable="false">vibrate_behaviour_enabled_key</string>
-    <string name="feature_answer_all_angles">Answer at any angle</string>
-    <string name="decline_holder">Declining calls</string>
-    <string name="answer_holder">Answering calls</string>
-    <string name="test">Test</string>
-    <string name="answer_all_angles_enabled_key" translatable="false">answer_all_angles_enabled_key</string>
-    <string name="missing_support_magnetometer">Your device lacks a magnetometer, declining or limiting answering to an up-right angle is not supported.</string>
-    <string name="missing_support_android_9">Your device is running a version of Android before 9, declining calls is not supported.</string>
-    <string name="debug_mode_activated">You are now a developer</string>
-    <string name="debug_log_copied_to_clipboard">Debug log copied to clipboard</string>
-    <string name="behaviour_vibrate">Vibrate on incoming calls</string>
-    <string name="enable_test_mode">Enable test mode</string>
-    <string name="disable_test_mode">Disable test mode</string>
-    <string name="start_test">Start Test</string>
-    <string name="end_test">End test</string>
-    <string name="test_manually_ended">Test was manually ended</string>
-    <string name="test_ended">Test ended</string>
-    <string name="test_succesful_question">Was the test successful?\n\nIf not, you could send the test logs to the developer so she can help to figure out what went wrong.</string>
+    <string name="app_name">Ambre Baby Monitor</string>
+
+    <!-- Permissions -->
+    <string name="permissions_needed">Missing permissions</string>
+    <string name="permissions_restricted_message">Ambre Baby Monitor cannot work without the phone, call answering and SMS permissions.\n\nIf a permission is marked as \"Restricted\" (Android 13+ side-loaded apps), open system Settings → Apps → Ambre Baby Monitor, tap the ⋮ menu and choose \"Allow restricted settings\", then grant the permissions.\n\nIf the app was just installed from an APK, make sure it is not a re-install over a different signature.</string>
+    <string name="retry">Retry</string>
     <string name="close">Close</string>
-    <string name="report_issue">Report issue</string>
+
+    <!-- PIN setup -->
+    <string name="pin_setup_title">Welcome to Ambre Baby Monitor</string>
+    <string name="pin_setup_explanation">Choose a secret PIN. It protects the SMS commands: any SMS sent to this phone must start with this PIN to be executed (syntax: PIN COMMAND [arguments]).</string>
+    <string name="pin_change_title">Change PIN</string>
+    <string name="pin_hint">PIN (at least 4 characters)</string>
+    <string name="pin_confirm_hint">Confirm PIN</string>
+    <string name="pin_save">Save</string>
+    <string name="pin_too_short">The PIN must contain at least 4 characters.</string>
+    <string name="pin_mismatch">The two PINs do not match.</string>
+    <string name="pin_saved">PIN saved.</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Main settings -->
+    <string name="setting_autoanswer">Auto-answer calls</string>
+    <string name="setting_answer_mode">Which incoming calls are auto-answered</string>
+    <string name="setting_answer_mode_approved">Approved numbers only</string>
+    <string name="setting_answer_mode_everyone">All numbers</string>
+    <string name="setting_nextspk">Speakerphone for the next call</string>
+
+    <!-- Approved numbers -->
+    <string name="approved_numbers_title">Approved numbers</string>
+    <string name="approved_numbers_empty">No approved number yet. Approved numbers are the callers auto-answered when auto-answer is on.</string>
+    <string name="approved_numbers_add_hint">Number to add</string>
+    <string name="approved_numbers_add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="invalid_number">Invalid number.</string>
+
+    <!-- SMS commands hint -->
+    <string name="sms_commands_hint">Remote commands by SMS (syntax: PIN COMMAND [args]): HELP, SPK ON/OFF, NEXTSPK ON/OFF, ADD number, REMOVE number, LIST, STATUS, AUTOANSWER ON/OFF, ENROLL. Any number holding the PIN can run a command, including ENROLL to approve itself for calls.</string>
+
+    <!-- SMS replies -->
+    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nSPK ON/OFF — speaker of current call\nNEXTSPK ON/OFF — speaker of next call\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls\nENROLL — approve the sender number</string>
+    <string name="sms_unknown_command">Unknown command: %1$s. Send PIN HELP for the list.</string>
+    <string name="sms_invalid_argument">Invalid usage. Expected: %1$s</string>
+    <string name="sms_not_in_call">No call in progress; the speaker setting applies only during a call.</string>
+    <string name="sms_spk_on">Speaker enabled for the current call.</string>
+    <string name="sms_spk_off">Speaker disabled for the current call.</string>
+    <string name="sms_nextspk_on">Speaker will be enabled for the next call.</string>
+    <string name="sms_nextspk_off">Speaker will not be enabled for the next call.</string>
+    <string name="sms_added">Number %1$s added to approved numbers.</string>
+    <string name="sms_removed">Number %1$s removed from approved numbers.</string>
+    <string name="sms_remove_failed">Could not remove number %1$s.</string>
+    <string name="sms_list_header">Approved numbers:</string>
+    <string name="sms_list_empty">No approved number.</string>
+    <string name="sms_autoanswer_on">Auto-answer enabled.</string>
+    <string name="sms_autoanswer_off">Auto-answer disabled.</string>
+    <string name="sms_enrolled">Your number %1$s is approved for auto-answered calls.</string>
+    <string name="sms_enroll_failed">Could not identify your number to enroll it.</string>
+    <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nSpeaker next call: %7$s\nApproved numbers: %8$d</string>
+    <string name="sms_status_charging">charging</string>
+    <string name="sms_status_on_battery">on battery</string>
+    <string name="sms_status_data_connected">connected</string>
+    <string name="sms_status_data_disconnected">disconnected</string>
+    <string name="sms_status_on">on</string>
+    <string name="sms_status_off">off</string>
+    <string name="sms_status_mode_approved">approved numbers only</string>
+    <string name="sms_status_mode_all">all numbers</string>
+    <string name="sms_status_unknown_operator">unknown</string>
 </resources>
