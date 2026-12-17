@@ -32,7 +32,8 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/Ambre-BabyMonitor-${GITHUB_REF_NAME}.apk"
+          NAME="Ambre-BabyMonitor-${GITHUB_REF_NAME//\//-}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/$NAME"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
