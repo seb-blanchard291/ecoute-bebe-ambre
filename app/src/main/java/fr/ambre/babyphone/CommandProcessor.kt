@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioManager
 import android.os.BatteryManager
+import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
 import java.util.Locale
 
@@ -71,8 +72,8 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
     }
 
     private fun add(args: List<String>): String {
-        val number = normalizeNumber(args.joinToString(separator = ""))
-        if (number.isEmpty()) {
+        val number = args.joinToString(separator = "").trim()
+        if (number.none { it.isDigit() }) {
             return context.getString(R.string.sms_invalid_argument, "ADD <numéro>")
         }
         Prefs.addApprovedNumber(context, number)
@@ -80,14 +81,17 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
     }
 
     private fun remove(args: List<String>): String {
-        val number = normalizeNumber(args.joinToString(separator = ""))
-        if (number.isEmpty()) {
+        val number = args.joinToString(separator = "").trim()
+        if (number.none { it.isDigit() }) {
             return context.getString(R.string.sms_invalid_argument, "REMOVE <numéro>")
         }
-        if (!Prefs.removeApprovedNumber(context, number)) {
+        val match = Prefs.approvedNumbers(context).firstOrNull {
+            PhoneNumberUtils.compare(context, it, number)
+        }
+        if (match == null || !Prefs.removeApprovedNumber(context, match)) {
             return context.getString(R.string.sms_remove_failed, number)
         }
-        return context.getString(R.string.sms_removed, number)
+        return context.getString(R.string.sms_removed, match)
     }
 
     private fun list(): String {
@@ -109,8 +113,8 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
     }
 
     private fun enroll(): String {
-        val number = normalizeNumber(senderNumber)
-        if (number.isEmpty()) {
+        val number = senderNumber.trim()
+        if (number.none { it.isDigit() }) {
             return context.getString(R.string.sms_enroll_failed)
         }
         Prefs.addApprovedNumber(context, number)
@@ -140,10 +144,16 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
         } else {
             context.getString(R.string.sms_status_off)
         }
-        val answerMode = if (Prefs.answerAllCallers(context)) {
-            context.getString(R.string.sms_status_mode_all)
+        val answerMode = when (Prefs.answerMode(context)) {
+            Prefs.MODE_ALL -> context.getString(R.string.sms_status_mode_all)
+            Prefs.MODE_CONTACTS -> context.getString(R.string.sms_status_mode_contacts)
+            Prefs.MODE_STARRED -> context.getString(R.string.sms_status_mode_starred)
+            else -> context.getString(R.string.sms_status_mode_approved)
+        }
+        val busyBehavior = if (Prefs.answerNewCallWhenBusy(context)) {
+            context.getString(R.string.sms_status_busy_answer)
         } else {
-            context.getString(R.string.sms_status_mode_approved)
+            context.getString(R.string.sms_status_busy_ignore)
         }
         val nextSpk = if (Prefs.speakerForNextCall(context)) {
             context.getString(R.string.sms_status_on)
@@ -160,6 +170,7 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             dataState,
             autoAnswer,
             answerMode,
+            busyBehavior,
             nextSpk,
             approvedCount
         )

@@ -1,8 +1,13 @@
 package fr.ambre.babyphone
 
 import android.Manifest
+import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.Cursor
+import android.net.Uri
 import android.os.Bundle
+import android.provider.ContactsContract
 import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
@@ -10,16 +15,21 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
     private var permissionRequestHandled = false
+    private var pendingContactsAction: (() -> Unit)? = null
 
     private lateinit var pinSetupPanel: View
     private lateinit var mainPanel: View
@@ -28,13 +38,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var pinSaveButton: Button
     private lateinit var pinCancelButton: Button
     private lateinit var pinSetupTitle: TextView
-    private lateinit var autoAnswerSwitch: androidx.appcompat.widget.SwitchCompat
-    private lateinit var approvedOnlyRadio: android.widget.RadioButton
-    private lateinit var everyoneRadio: android.widget.RadioButton
-    private lateinit var nextSpkSwitch: androidx.appcompat.widget.SwitchCompat
+    private lateinit var autoAnswerSwitch: SwitchCompat
+    private lateinit var approvedOnlyRadio: RadioButton
+    private lateinit var everyoneRadio: RadioButton
+    private lateinit var contactsRadio: RadioButton
+    private lateinit var starredRadio: RadioButton
+    private lateinit var busyAnswerSwitch: SwitchCompat
+    private lateinit var nextSpkSwitch: SwitchCompat
     private lateinit var approvedListContainer: LinearLayout
     private lateinit var approvedListEmpty: TextView
     private lateinit var numberInput: EditText
+    private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +64,9 @@ class MainActivity : AppCompatActivity() {
         autoAnswerSwitch = findViewById(R.id.switch_autoanswer)
         approvedOnlyRadio = findViewById(R.id.radio_approved_only)
         everyoneRadio = findViewById(R.id.radio_everyone)
+        contactsRadio = findViewById(R.id.radio_contacts)
+        starredRadio = findViewById(R.id.radio_starred)
+        busyAnswerSwitch = findViewById(R.id.switch_busy_answer)
         nextSpkSwitch = findViewById(R.id.switch_nextspk)
         approvedListContainer = findViewById(R.id.approved_list_container)
         approvedListEmpty = findViewById(R.id.approved_list_empty)
@@ -58,7 +75,15 @@ class MainActivity : AppCompatActivity() {
         pinInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
         pinConfirmInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
 
-        requestPermissions()
+        pickContactLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                handlePickedContact(result.data?.data)
+            }
+        }
+
+        requestCorePermissions()
 
         pinSaveButton.setOnClickListener { savePin() }
         pinCancelButton.setOnClickListener { showMainScreen() }
@@ -66,13 +91,25 @@ class MainActivity : AppCompatActivity() {
         autoAnswerSwitch.setOnCheckedChangeListener { _, checked ->
             Prefs.setAutoAnswerEnabled(this, checked)
         }
-        approvedOnlyRadio.setOnClickListener { setAnswerMode(false) }
-        everyoneRadio.setOnClickListener { setAnswerMode(true) }
+        approvedOnlyRadio.setOnClickListener { setAnswerMode(Prefs.MODE_APPROVED) }
+        everyoneRadio.setOnClickListener { setAnswerMode(Prefs.MODE_ALL) }
+        contactsRadio.setOnClickListener {
+            withContactsPermission { setAnswerMode(Prefs.MODE_CONTACTS) }
+        }
+        starredRadio.setOnClickListener {
+            withContactsPermission { setAnswerMode(Prefs.MODE_STARRED) }
+        }
+        busyAnswerSwitch.setOnCheckedChangeListener { _, checked ->
+            Prefs.setAnswerNewCallWhenBusy(this, checked)
+        }
         nextSpkSwitch.setOnCheckedChangeListener { _, checked ->
             Prefs.setSpeakerForNextCall(this, checked)
         }
 
         findViewById<Button>(R.id.add_number_button).setOnClickListener { addNumberFromInput() }
+        findViewById<Button>(R.id.pick_contact_button).setOnClickListener {
+            withContactsPermission { launchContactPicker() }
+        }
 
         showAppropriateScreen()
     }
@@ -98,7 +135,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestPermissions() {
+    private fun requestCorePermissions() {
         val needed = REQUIRED_PERMISSIONS.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
@@ -113,18 +150,88 @@ class MainActivity : AppCompatActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != PERMISSION_REQUEST_CODE || permissionRequestHandled) return
-        permissionRequestHandled = true
+        when (requestCode) {
+            PERMISSION_REQUEST_CODE -> {
+                if (permissionRequestHandled) return
+                permissionRequestHandled = true
 
-        if (grantResults.any { it != PackageManager.PERMISSION_GRANTED }) {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.permissions_needed)
-                .setMessage(R.string.permissions_restricted_message)
-                .setPositiveButton(R.string.retry) { _, _ -> requestPermissions() }
-                .setNegativeButton(R.string.close) { _, _ -> finish() }
-                .setCancelable(false)
-                .show()
+                if (grantResults.any { it != PackageManager.PERMISSION_GRANTED }) {
+                    AlertDialog.Builder(this)
+                        .setTitle(R.string.permissions_needed)
+                        .setMessage(R.string.permissions_restricted_message)
+                        .setPositiveButton(R.string.retry) { _, _ -> requestCorePermissions() }
+                        .setNegativeButton(R.string.close) { _, _ -> finish() }
+                        .setCancelable(false)
+                        .show()
+                }
+            }
+            CONTACTS_REQUEST_CODE -> {
+                val action = pendingContactsAction
+                pendingContactsAction = null
+                val granted = grantResults.isNotEmpty() &&
+                    grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+                if (granted) {
+                    action?.invoke()
+                } else {
+                    Toast.makeText(
+                        this,
+                        R.string.contacts_permission_denied,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
         }
+    }
+
+    private fun hasContactsPermission(): Boolean =
+        ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
+
+    private fun withContactsPermission(action: () -> Unit) {
+        if (hasContactsPermission()) {
+            action()
+            return
+        }
+        pendingContactsAction = action
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.READ_CONTACTS),
+            CONTACTS_REQUEST_CODE
+        )
+    }
+
+    private fun launchContactPicker() {
+        val intent = Intent(
+            Intent.ACTION_PICK,
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI
+        )
+        pickContactLauncher.launch(intent)
+    }
+
+    private fun handlePickedContact(uri: Uri?) {
+        if (uri == null) return
+        var picked: String? = null
+        contentResolver.query(
+            uri,
+            arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER),
+            null,
+            null,
+            null
+        )?.use { cursor: Cursor ->
+            if (cursor.moveToFirst()) {
+                picked = cursor.getString(0)
+            }
+        }
+        val number = picked?.trim().orEmpty()
+        if (number.none { it.isDigit() }) {
+            Toast.makeText(this, R.string.invalid_number, Toast.LENGTH_SHORT).show()
+            return
+        }
+        Prefs.addApprovedNumber(this, number)
+        refreshApprovedList()
+        Toast.makeText(this, R.string.sms_added_short, Toast.LENGTH_SHORT).show()
     }
 
     private fun showAppropriateScreen() {
@@ -180,26 +287,22 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadSettingsIntoUi() {
         autoAnswerSwitch.isChecked = Prefs.autoAnswerEnabled(this)
+        busyAnswerSwitch.isChecked = Prefs.answerNewCallWhenBusy(this)
         nextSpkSwitch.isChecked = Prefs.speakerForNextCall(this)
-        if (Prefs.answerAllCallers(this)) {
-            everyoneRadio.isChecked = true
-        } else {
-            approvedOnlyRadio.isChecked = true
-        }
+        approvedOnlyRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_APPROVED
+        everyoneRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_ALL
+        contactsRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_CONTACTS
+        starredRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_STARRED
     }
 
-    private fun setAnswerMode(all: Boolean) {
-        Prefs.setAnswerAllCallers(this, all)
-        if (all) {
-            everyoneRadio.isChecked = true
-        } else {
-            approvedOnlyRadio.isChecked = true
-        }
+    private fun setAnswerMode(mode: String) {
+        Prefs.setAnswerMode(this, mode)
+        loadSettingsIntoUi()
     }
 
     private fun addNumberFromInput() {
-        val number = normalizeNumber(numberInput.text.toString())
-        if (number.isEmpty()) {
+        val number = numberInput.text.toString().trim()
+        if (number.none { it.isDigit() }) {
             Toast.makeText(this, R.string.invalid_number, Toast.LENGTH_SHORT).show()
             return
         }
@@ -228,11 +331,13 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private val REQUIRED_PERMISSIONS = arrayOf(
             Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.READ_CALL_LOG,
             Manifest.permission.ANSWER_PHONE_CALLS,
             Manifest.permission.RECEIVE_SMS,
             Manifest.permission.SEND_SMS
         )
         private const val PERMISSION_REQUEST_CODE = 1
+        private const val CONTACTS_REQUEST_CODE = 2
         private const val MIN_PIN_LENGTH = 4
     }
 }

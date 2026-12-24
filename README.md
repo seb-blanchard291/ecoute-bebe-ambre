@@ -14,9 +14,12 @@ Application Android libre (FOSS) d'écoute-bébé sans data : l'unité enfant es
 Au premier lancement, l'app demande de choisir un **PIN** : il protège toutes les commandes SMS. L'écran principal permet ensuite de :
 
 - activer/désactiver le **décrochage automatique** ;
-- choisir si les appels décrochés automatiquement viennent des **numéros approuvés uniquement** (défaut) ou de **tous les numéros** ;
+- choisir **quels appels entrants sont décrochés** : numéros approuvés uniquement (défaut), tous les numéros, tous les contacts du téléphone, ou uniquement les contacts favoris (étoilés) ;
+- choisir quoi faire **si un appel est déjà en cours** : ignorer le nouvel appel (défaut) ou le décrocher (l'appel en cours est mis en attente) ;
 - activer/désactiver le **haut-parleur pour le prochain appel** ;
-- gérer la liste des **numéros approuvés** et changer le PIN.
+- gérer la liste des **numéros approuvés** (saisie manuelle ou sélection depuis les contacts) et changer le PIN.
+
+Les numéros approuvés sont comparés au numéro de l'appelant avec la comparaison téléphone d'Android (`PhoneNumberUtils.compare`) : `0612 34 56 78`, `+33612345678` et `33612345678` désignent le même numéro, quel que soit le format saisi (le `+` est conservé dans la liste).
 
 ## Commandes SMS
 

@@ -55,7 +55,7 @@
     <string name="sms_autoanswer_off">Décrochage automatique désactivé.</string>
     <string name="sms_enrolled">Votre numéro %1$s est approuvé pour les appels décrochés automatiquement.</string>
     <string name="sms_enroll_failed">Impossible d\'identifier votre numéro pour l\'approuver.</string>
-    <string name="sms_status">Batterie : %1$d%% (%2$s)\nRéseau : %3$s\nDonnées : %4$s\nDécrochage auto : %5$s (%6$s)\nHaut-parleur prochain appel : %7$s\nNuméros approuvés : %8$d</string>
+    <string name="sms_status">Batterie : %1$d%% (%2$s)\nRéseau : %3$s\nDonnées : %4$s\nDécrochage auto : %5$s (%6$s)\nSi appel en cours : %7$s\nHaut-parleur prochain appel : %8$s\nNuméros approuvés : %9$d</string>
     <string name="sms_status_charging">en charge</string>
     <string name="sms_status_on_battery">sur batterie</string>
     <string name="sms_status_data_connected">connectées</string>
@@ -64,5 +64,15 @@
     <string name="sms_status_off">désactivé</string>
     <string name="sms_status_mode_approved">numéros approuvés uniquement</string>
     <string name="sms_status_mode_all">tous les numéros</string>
+    <string name="setting_answer_mode_contacts">Tous les contacts du téléphone</string>
+    <string name="setting_answer_mode_starred">Contacts favoris (étoilés)</string>
+    <string name="setting_busy_answer">Décrocher un nouvel appel même si un appel est en cours (met l\'appel en cours en attente)</string>
+    <string name="pick_contact">Depuis les contacts</string>
+    <string name="contacts_permission_denied">La permission Contacts est nécessaire pour cette action.</string>
+    <string name="sms_added_short">Numéro ajouté aux numéros approuvés.</string>
+    <string name="sms_status_mode_contacts">tous les contacts</string>
+    <string name="sms_status_mode_starred">favoris uniquement</string>
+    <string name="sms_status_busy_answer">décroche les nouveaux appels</string>
+    <string name="sms_status_busy_ignore">ignore les nouveaux appels</string>
     <string name="sms_status_unknown_operator">inconnu</string>
 </resources>

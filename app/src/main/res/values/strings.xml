@@ -55,7 +55,7 @@
     <string name="sms_autoanswer_off">Auto-answer disabled.</string>
     <string name="sms_enrolled">Your number %1$s is approved for auto-answered calls.</string>
     <string name="sms_enroll_failed">Could not identify your number to enroll it.</string>
-    <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nSpeaker next call: %7$s\nApproved numbers: %8$d</string>
+    <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nIf call in progress: %7$s\nSpeaker next call: %8$s\nApproved numbers: %9$d</string>
     <string name="sms_status_charging">charging</string>
     <string name="sms_status_on_battery">on battery</string>
     <string name="sms_status_data_connected">connected</string>
@@ -64,5 +64,15 @@
     <string name="sms_status_off">off</string>
     <string name="sms_status_mode_approved">approved numbers only</string>
     <string name="sms_status_mode_all">all numbers</string>
+    <string name="setting_answer_mode_contacts">All phone contacts</string>
+    <string name="setting_answer_mode_starred">Favorites (starred contacts)</string>
+    <string name="setting_busy_answer">Answer a new call even if a call is in progress (puts the current call on hold)</string>
+    <string name="pick_contact">From contacts</string>
+    <string name="contacts_permission_denied">The Contacts permission is required for this action.</string>
+    <string name="sms_added_short">Number added to approved numbers.</string>
+    <string name="sms_status_mode_contacts">all contacts</string>
+    <string name="sms_status_mode_starred">favorites only</string>
+    <string name="sms_status_busy_answer">answer new calls</string>
+    <string name="sms_status_busy_ignore">ignore new calls</string>
     <string name="sms_status_unknown_operator">unknown</string>
 </resources>
