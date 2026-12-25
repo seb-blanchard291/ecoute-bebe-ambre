@@ -1,1 +1,1 @@
-Auto-answers calls on speakerphone. Always hear your friends talk, even while in a coma.
+Ambre Baby Monitor turns an old Android phone with a SIM into a baby monitor unit. Parents simply call the unit: it silently auto-answers approved numbers, with optional speakerphone. Everything is remote-controlled by PIN-protected SMS commands (auto-answer, speaker, approved numbers, status). Based on Coma Phone.
