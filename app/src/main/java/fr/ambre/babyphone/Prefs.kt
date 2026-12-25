@@ -19,9 +19,19 @@ object Prefs {
     private const val KEY_BUSY_BEHAVIOR = "busy_behavior"
     private const val KEY_NEXTSPK = "nextspk_enabled"
     private const val KEY_APPROVED = "approved_numbers"
+    private const val KEY_LANGUAGE_CHOSEN = "language_chosen"
 
     private fun prefs(context: Context): SharedPreferences =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    fun sharedPrefs(context: Context): SharedPreferences = prefs(context)
+
+    fun languageChosen(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_LANGUAGE_CHOSEN, false)
+
+    fun setLanguageChosen(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean(KEY_LANGUAGE_CHOSEN, value).commit()
+    }
 
     fun hashPin(pin: String): String =
         MessageDigest.getInstance("SHA-256")

@@ -23,7 +23,7 @@ Les numéros approuvés sont comparés au numéro de l'appelant avec la comparai
 
 ## Commandes SMS
 
-Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et `HELP` sont équivalents). Une commande sans PIN valide en tête de message est ignorée silencieusement. Tout numéro connaissant le PIN peut exécuter une commande — c'est le cas d'usage prévu d'`ENROLL`, qui permet à un nouveau parent de s'approuver lui-même pour les appels.
+Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et `HELP` sont équivalents, ainsi que `on`/`ON`/`Oui`). Une commande sans PIN valide en tête de message est ignorée silencieusement. Tout numéro connaissant le PIN peut exécuter une commande.
 
 | Commande | Effet |
 |---|---|
@@ -35,9 +35,12 @@ Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et 
 | `LIST` | Renvoie la liste des numéros approuvés |
 | `STATUS` | Renvoie batterie, réseau et état de l'app |
 | `AUTOANSWER ON` / `AUTOANSWER OFF` | Active/désactive le décrochage automatique |
-| `ENROLL` | Approuve le numéro expéditeur |
 
 Exemple : `1234 AUTOANSWER ON`
+
+## Langue
+
+Au premier lancement, l'app demande la langue (français ou anglais). Elle est modifiable ensuite via le menu ⋮ → Langue de l'écran principal.
 
 ## Compilation
 

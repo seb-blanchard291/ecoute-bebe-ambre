@@ -25,10 +25,10 @@ class CallStateReceiver : BroadcastReceiver() {
             TelephonyManager.EXTRA_STATE_RINGING -> maybeAnswerCall(context, intent, audioManager)
             TelephonyManager.EXTRA_STATE_OFFHOOK -> {
                 if (Prefs.speakerForNextCall(context)) {
-                    enableSpeakerWithRetries(audioManager)
+                    scheduleSpeakerEnable(context)
                 }
             }
-            TelephonyManager.EXTRA_STATE_IDLE -> disableSpeakerDelayed(audioManager)
+            TelephonyManager.EXTRA_STATE_IDLE -> scheduleSpeakerDisable(context)
         }
     }
 
@@ -105,25 +105,18 @@ class CallStateReceiver : BroadcastReceiver() {
             Manifest.permission.READ_CONTACTS
         ) == PackageManager.PERMISSION_GRANTED
 
-    private fun enableSpeakerWithRetries(audioManager: AudioManager) {
+    private fun scheduleSpeakerEnable(context: Context) {
         val handler = Handler(Looper.getMainLooper())
         SPEAKER_RETRY_DELAYS_MS.forEach { delay ->
-            handler.postDelayed({ tryEnableSpeaker(audioManager) }, delay)
+            handler.postDelayed({
+                SpeakerController.setSpeaker(context, true, requireCall = true)
+            }, delay)
         }
     }
 
-    @Suppress("DEPRECATION")
-    private fun tryEnableSpeaker(audioManager: AudioManager) {
-        if (audioManager.mode != AudioManager.MODE_IN_CALL) return
-        if (!audioManager.isSpeakerphoneOn) {
-            audioManager.setSpeakerphoneOn(true)
-        }
-    }
-
-    @Suppress("DEPRECATION")
-    private fun disableSpeakerDelayed(audioManager: AudioManager) {
+    private fun scheduleSpeakerDisable(context: Context) {
         Handler(Looper.getMainLooper()).postDelayed({
-            audioManager.setSpeakerphoneOn(false)
+            SpeakerController.setSpeaker(context, false, requireCall = false)
         }, SPEAKER_OFF_DELAY_MS)
     }
 

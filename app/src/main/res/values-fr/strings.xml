@@ -35,10 +35,9 @@
     <string name="invalid_number">Numéro invalide.</string>
 
     <!-- SMS commands hint -->
-    <string name="sms_commands_hint">Commandes à distance par SMS (syntaxe : PIN COMMANDE [arguments]) : HELP, SPK ON/OFF, NEXTSPK ON/OFF, ADD numéro, REMOVE numéro, LIST, STATUS, AUTOANSWER ON/OFF, ENROLL. Tout numéro connaissant le PIN peut exécuter une commande, y compris ENROLL pour s\'approuver lui-même pour les appels.</string>
 
     <!-- SMS replies -->
-    <string name="sms_help">Commandes (syntaxe : PIN COMMANDE [arguments]) :\nHELP — cette aide\nSPK ON/OFF — haut-parleur de l\'appel en cours\nNEXTSPK ON/OFF — haut-parleur du prochain appel\nADD numéro — approuver un numéro\nREMOVE numéro — retirer un numéro\nLIST — liste des numéros approuvés\nSTATUS — batterie, réseau, état de l\'app\nAUTOANSWER ON/OFF — décrochage automatique\nENROLL — approuver le numéro expéditeur</string>
+    <string name="sms_help">Commandes (syntaxe : PIN COMMANDE [arguments]) :\nHELP — cette aide\nSPK ON/OFF — haut-parleur de l\'appel en cours\nNEXTSPK ON/OFF — haut-parleur du prochain appel\nADD numéro — approuver un numéro\nREMOVE numéro — retirer un numéro\nLIST — liste des numéros approuvés\nSTATUS — batterie, réseau, état de l\'app\nAUTOANSWER ON/OFF — décrochage automatique</string>
     <string name="sms_unknown_command">Commande inconnue : %1$s. Envoyez PIN HELP pour la liste.</string>
     <string name="sms_invalid_argument">Utilisation invalide. Attendu : %1$s</string>
     <string name="sms_not_in_call">Aucun appel en cours ; le réglage du haut-parleur ne s\'applique que pendant un appel.</string>
@@ -53,8 +52,6 @@
     <string name="sms_list_empty">Aucun numéro approuvé.</string>
     <string name="sms_autoanswer_on">Décrochage automatique activé.</string>
     <string name="sms_autoanswer_off">Décrochage automatique désactivé.</string>
-    <string name="sms_enrolled">Votre numéro %1$s est approuvé pour les appels décrochés automatiquement.</string>
-    <string name="sms_enroll_failed">Impossible d\'identifier votre numéro pour l\'approuver.</string>
     <string name="sms_status">Batterie : %1$d%% (%2$s)\nRéseau : %3$s\nDonnées : %4$s\nDécrochage auto : %5$s (%6$s)\nSi appel en cours : %7$s\nHaut-parleur prochain appel : %8$s\nNuméros approuvés : %9$d</string>
     <string name="sms_status_charging">en charge</string>
     <string name="sms_status_on_battery">sur batterie</string>
@@ -75,4 +72,26 @@
     <string name="sms_status_busy_answer">décroche les nouveaux appels</string>
     <string name="sms_status_busy_ignore">ignore les nouveaux appels</string>
     <string name="sms_status_unknown_operator">inconnu</string>
+    <string name="menu_language">Langue</string>
+    <string name="language_title">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="commands_title">Commandes SMS (syntaxe : PIN COMMANDE [arguments], insensible à la casse) :</string>
+    <string name="cmd_name_help">HELP</string>
+    <string name="cmd_desc_help">affiche cette liste</string>
+    <string name="cmd_name_spk">SPK ON/OFF</string>
+    <string name="cmd_desc_spk">haut-parleur de l\'appel en cours</string>
+    <string name="cmd_name_nextspk">NEXTSPK ON/OFF</string>
+    <string name="cmd_desc_nextspk">haut-parleur du prochain appel</string>
+    <string name="cmd_name_add">ADD numéro</string>
+    <string name="cmd_desc_add">approuve un numéro</string>
+    <string name="cmd_name_remove">REMOVE numéro</string>
+    <string name="cmd_desc_remove">retire un numéro</string>
+    <string name="cmd_name_list">LIST</string>
+    <string name="cmd_desc_list">liste des numéros approuvés</string>
+    <string name="cmd_name_status">STATUS</string>
+    <string name="cmd_desc_status">batterie, réseau, état de l\'app</string>
+    <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
+    <string name="cmd_desc_autoanswer">décrochage automatique</string>
 </resources>

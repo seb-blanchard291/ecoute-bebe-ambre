@@ -21,15 +21,23 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 
 class MainActivity : AppCompatActivity() {
 
     private var permissionRequestHandled = false
     private var pendingContactsAction: (() -> Unit)? = null
+    private var suppressUiUpdates = false
+
+    private val prefsListener =
+        android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            onPrefsChanged()
+        }
 
     private lateinit var pinSetupPanel: View
     private lateinit var mainPanel: View
@@ -89,6 +97,7 @@ class MainActivity : AppCompatActivity() {
         pinCancelButton.setOnClickListener { showMainScreen() }
 
         autoAnswerSwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setAutoAnswerEnabled(this, checked)
         }
         approvedOnlyRadio.setOnClickListener { setAnswerMode(Prefs.MODE_APPROVED) }
@@ -100,9 +109,11 @@ class MainActivity : AppCompatActivity() {
             withContactsPermission { setAnswerMode(Prefs.MODE_STARRED) }
         }
         busyAnswerSwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setAnswerNewCallWhenBusy(this, checked)
         }
         nextSpkSwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setSpeakerForNextCall(this, checked)
         }
 
@@ -111,7 +122,72 @@ class MainActivity : AppCompatActivity() {
             withContactsPermission { launchContactPicker() }
         }
 
+        buildCommandsList()
         showAppropriateScreen()
+
+        if (!Prefs.languageChosen(this)) {
+            showLanguageDialog()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Prefs.sharedPrefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
+    }
+
+    override fun onStop() {
+        Prefs.sharedPrefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
+        super.onStop()
+    }
+
+    private fun onPrefsChanged() {
+        runOnUiThread {
+            if (mainPanel.visibility == View.VISIBLE) {
+                loadSettingsIntoUi()
+                refreshApprovedList()
+            }
+        }
+    }
+
+    private fun buildCommandsList() {
+        val container = findViewById<LinearLayout>(R.id.commands_container)
+        val commands = listOf(
+            getString(R.string.cmd_name_help) to getString(R.string.cmd_desc_help),
+            getString(R.string.cmd_name_spk) to getString(R.string.cmd_desc_spk),
+            getString(R.string.cmd_name_nextspk) to getString(R.string.cmd_desc_nextspk),
+            getString(R.string.cmd_name_add) to getString(R.string.cmd_desc_add),
+            getString(R.string.cmd_name_remove) to getString(R.string.cmd_desc_remove),
+            getString(R.string.cmd_name_list) to getString(R.string.cmd_desc_list),
+            getString(R.string.cmd_name_status) to getString(R.string.cmd_desc_status),
+            getString(R.string.cmd_name_autoanswer) to getString(R.string.cmd_desc_autoanswer)
+        )
+        commands.forEach { (name, desc) ->
+            val row = layoutInflater.inflate(R.layout.command_row, container, false)
+            row.findViewById<TextView>(R.id.command_name).text = name
+            row.findViewById<TextView>(R.id.command_desc).text = desc
+            container.addView(row)
+        }
+    }
+
+    private fun showLanguageDialog() {
+        val choices = arrayOf(
+            getString(R.string.language_system),
+            getString(R.string.language_french),
+            getString(R.string.language_english)
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.language_title)
+            .setItems(choices) { _, which ->
+                val locales = when (which) {
+                    1 -> LocaleListCompat.forLanguageTags("fr")
+                    2 -> LocaleListCompat.forLanguageTags("en")
+                    else -> LocaleListCompat.getEmptyLocaleList()
+                }
+                AppCompatDelegate.setApplicationLocales(locales)
+                Prefs.setLanguageChosen(this, true)
+            }
+            .setCancelable(false)
+            .show()
     }
 
     override fun onResume() {
@@ -127,6 +203,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.language -> {
+                showLanguageDialog()
+                true
+            }
             R.id.change_pin -> {
                 showPinChangeScreen()
                 true
@@ -286,6 +366,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadSettingsIntoUi() {
+        suppressUiUpdates = true
         autoAnswerSwitch.isChecked = Prefs.autoAnswerEnabled(this)
         busyAnswerSwitch.isChecked = Prefs.answerNewCallWhenBusy(this)
         nextSpkSwitch.isChecked = Prefs.speakerForNextCall(this)
@@ -293,6 +374,7 @@ class MainActivity : AppCompatActivity() {
         everyoneRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_ALL
         contactsRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_CONTACTS
         starredRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_STARRED
+        suppressUiUpdates = false
     }
 
     private fun setAnswerMode(mode: String) {

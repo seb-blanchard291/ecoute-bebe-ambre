@@ -35,10 +35,9 @@
     <string name="invalid_number">Invalid number.</string>
 
     <!-- SMS commands hint -->
-    <string name="sms_commands_hint">Remote commands by SMS (syntax: PIN COMMAND [args]): HELP, SPK ON/OFF, NEXTSPK ON/OFF, ADD number, REMOVE number, LIST, STATUS, AUTOANSWER ON/OFF, ENROLL. Any number holding the PIN can run a command, including ENROLL to approve itself for calls.</string>
 
     <!-- SMS replies -->
-    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nSPK ON/OFF — speaker of current call\nNEXTSPK ON/OFF — speaker of next call\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls\nENROLL — approve the sender number</string>
+    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nSPK ON/OFF — speaker of current call\nNEXTSPK ON/OFF — speaker of next call\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls</string>
     <string name="sms_unknown_command">Unknown command: %1$s. Send PIN HELP for the list.</string>
     <string name="sms_invalid_argument">Invalid usage. Expected: %1$s</string>
     <string name="sms_not_in_call">No call in progress; the speaker setting applies only during a call.</string>
@@ -53,8 +52,6 @@
     <string name="sms_list_empty">No approved number.</string>
     <string name="sms_autoanswer_on">Auto-answer enabled.</string>
     <string name="sms_autoanswer_off">Auto-answer disabled.</string>
-    <string name="sms_enrolled">Your number %1$s is approved for auto-answered calls.</string>
-    <string name="sms_enroll_failed">Could not identify your number to enroll it.</string>
     <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nIf call in progress: %7$s\nSpeaker next call: %8$s\nApproved numbers: %9$d</string>
     <string name="sms_status_charging">charging</string>
     <string name="sms_status_on_battery">on battery</string>
@@ -75,4 +72,26 @@
     <string name="sms_status_busy_answer">answer new calls</string>
     <string name="sms_status_busy_ignore">ignore new calls</string>
     <string name="sms_status_unknown_operator">unknown</string>
+    <string name="menu_language">Language</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="commands_title">SMS commands (syntax: PIN COMMAND [args], case-insensitive):</string>
+    <string name="cmd_name_help">HELP</string>
+    <string name="cmd_desc_help">shows this list</string>
+    <string name="cmd_name_spk">SPK ON/OFF</string>
+    <string name="cmd_desc_spk">speaker of the current call</string>
+    <string name="cmd_name_nextspk">NEXTSPK ON/OFF</string>
+    <string name="cmd_desc_nextspk">speaker for the next call</string>
+    <string name="cmd_name_add">ADD number</string>
+    <string name="cmd_desc_add">approve a number</string>
+    <string name="cmd_name_remove">REMOVE number</string>
+    <string name="cmd_desc_remove">remove a number</string>
+    <string name="cmd_name_list">LIST</string>
+    <string name="cmd_desc_list">list approved numbers</string>
+    <string name="cmd_name_status">STATUS</string>
+    <string name="cmd_desc_status">battery, network, app state</string>
+    <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
+    <string name="cmd_desc_autoanswer">auto-answer calls</string>
 </resources>

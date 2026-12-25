@@ -3,7 +3,6 @@ package fr.ambre.babyphone
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.media.AudioManager
 import android.os.BatteryManager
 import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
@@ -29,7 +28,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             "LIST" -> list()
             "STATUS" -> status()
             "AUTOANSWER" -> autoanswer(args)
-            "ENROLL" -> enroll()
             else -> context.getString(R.string.sms_unknown_command, action)
         }
     }
@@ -48,13 +46,10 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
     private fun spk(args: List<String>): String {
         val value = parseOnOff(args)
             ?: return context.getString(R.string.sms_invalid_argument, "SPK ON/OFF")
-        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        val inCall = audioManager.mode == AudioManager.MODE_IN_CALL ||
-            audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
-        if (!inCall) {
+        val applied = SpeakerController.setSpeaker(context, value, requireCall = true)
+        if (!applied) {
             return context.getString(R.string.sms_not_in_call)
         }
-        audioManager.setSpeakerphoneOn(value)
         return if (value) {
             context.getString(R.string.sms_spk_on)
         } else {
@@ -110,15 +105,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
         return context.getString(
             if (value) R.string.sms_autoanswer_on else R.string.sms_autoanswer_off
         )
-    }
-
-    private fun enroll(): String {
-        val number = senderNumber.trim()
-        if (number.none { it.isDigit() }) {
-            return context.getString(R.string.sms_enroll_failed)
-        }
-        Prefs.addApprovedNumber(context, number)
-        return context.getString(R.string.sms_enrolled, number)
     }
 
     private fun status(): String {
