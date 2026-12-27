@@ -8,7 +8,7 @@ class CompanionCallService : InCallService() {
 
     override fun onCallAdded(call: Call) {
         instance = this
-        Diagnostics.log("COMPANION call added state=${call.state()}")
+        Diagnostics.log("COMPANION call added state=${call.state}")
         if (Prefs.speakerForNextCall(this)) {
             setSpeakerRoute(true)
         }
@@ -23,11 +23,11 @@ class CompanionCallService : InCallService() {
 
     fun setSpeakerRoute(on: Boolean) {
         val route = if (on) {
-            InCallService.ROUTE_SPEAKER
+            Call.ROUTE_SPEAKER
         } else if (Build.VERSION.SDK_INT >= 31) {
-            InCallService.ROUTE_WIRED_OR_EARPIECE
+            Call.ROUTE_WIRED_OR_EARPIECE
         } else {
-            InCallService.ROUTE_EARPIECE
+            Call.ROUTE_EARPIECE
         }
         Diagnostics.log("COMPANION setAudioRoute(${routeName(route)})")
         try {
@@ -38,10 +38,10 @@ class CompanionCallService : InCallService() {
     }
 
     private fun routeName(route: Int): String = when (route) {
-        InCallService.ROUTE_SPEAKER -> "SPEAKER"
-        InCallService.ROUTE_EARPIECE -> "EARPIECE"
-        InCallService.ROUTE_BLUETOOTH -> "BLUETOOTH"
-        InCallService.ROUTE_WIRED_OR_EARPIECE -> "WIRED_OR_EARPIECE"
+        Call.ROUTE_SPEAKER -> "SPEAKER"
+        Call.ROUTE_EARPIECE -> "EARPIECE"
+        Call.ROUTE_BLUETOOTH -> "BLUETOOTH"
+        Call.ROUTE_WIRED_OR_EARPIECE -> "WIRED_OR_EARPIECE"
         else -> "$route"
     }
 
