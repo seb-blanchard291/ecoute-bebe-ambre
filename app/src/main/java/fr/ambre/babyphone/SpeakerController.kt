@@ -31,6 +31,8 @@ object SpeakerController {
             return false
         }
 
+        SpeakerAccessibilityService.requestSpeaker(on, source)
+
         CompanionCallService.instance?.let { companion ->
             Diagnostics.log("SPK<$source> routing via call companion")
             companion.setSpeakerRoute(on)

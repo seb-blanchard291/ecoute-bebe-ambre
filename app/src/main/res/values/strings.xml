@@ -102,4 +102,8 @@
     <string name="companion_role_denied">Call-companion role not granted: the speaker fix cannot work without it.</string>
     <string name="companion_role_unavailable">This Android version does not support the call-companion role.</string>
     <string name="companion_disable_hint">To revoke: system Settings → Apps → Default apps → Call companion.</string>
+    <string name="setting_a11y">Screen assistant: taps the speaker button of the in-call screen (speaker fix)</string>
+    <string name="a11y_service_label">Ambre speaker assistant</string>
+    <string name="a11y_service_description">Taps the speaker button of the phone in-call screen when the baby monitor asked for the speaker. No data is collected or shared.</string>
+    <string name="a11y_enable_instructions">Enable "Ambre speaker assistant" in the accessibility settings, then come back.</string>
 </resources>

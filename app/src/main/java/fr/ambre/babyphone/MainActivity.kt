@@ -58,6 +58,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var starredRadio: RadioButton
     private lateinit var busyAnswerSwitch: SwitchCompat
     private lateinit var companionSwitch: SwitchCompat
+    private lateinit var a11ySwitch: SwitchCompat
     private lateinit var nextSpkSwitch: SwitchCompat
     private lateinit var approvedListContainer: LinearLayout
     private lateinit var approvedListEmpty: TextView
@@ -84,6 +85,7 @@ class MainActivity : AppCompatActivity() {
         starredRadio = findViewById(R.id.radio_starred)
         busyAnswerSwitch = findViewById(R.id.switch_busy_answer)
         companionSwitch = findViewById(R.id.switch_companion)
+        a11ySwitch = findViewById(R.id.switch_a11y)
         nextSpkSwitch = findViewById(R.id.switch_nextspk)
         approvedListContainer = findViewById(R.id.approved_list_container)
         approvedListEmpty = findViewById(R.id.approved_list_empty)
@@ -136,6 +138,17 @@ class MainActivity : AppCompatActivity() {
         busyAnswerSwitch.setOnCheckedChangeListener { _, checked ->
             if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setAnswerNewCallWhenBusy(this, checked)
+        }
+        a11ySwitch.isChecked = a11yServiceEnabled()
+        a11ySwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressUiUpdates) return@setOnCheckedChangeListener
+            if (checked && !a11yServiceEnabled()) {
+                Toast.makeText(this, R.string.a11y_enable_instructions, Toast.LENGTH_LONG).show()
+                startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+            suppressUiUpdates = true
+            a11ySwitch.isChecked = a11yServiceEnabled()
+            suppressUiUpdates = false
         }
         companionSwitch.isChecked = companionRoleHeld()
         companionSwitch.setOnCheckedChangeListener { _, checked ->
@@ -342,6 +355,16 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun a11yServiceEnabled(): Boolean {
+        val manager = getSystemService(Context.ACCESSIBILITY_SERVICE)
+            as android.view.accessibility.AccessibilityManager
+        return manager.getEnabledAccessibilityServiceList(
+            android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_GENERIC
+        ).any {
+            it.resolveInfo.serviceInfo.packageName == packageName
+        }
+    }
+
     private fun companionRoleHeld(): Boolean {
         if (Build.VERSION.SDK_INT < 29) return false
         val roleManager = getSystemService(RoleManager::class.java) ?: return false
@@ -455,6 +478,7 @@ class MainActivity : AppCompatActivity() {
         contactsRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_CONTACTS
         starredRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_STARRED
         companionSwitch.isChecked = companionRoleHeld()
+        a11ySwitch.isChecked = a11yServiceEnabled()
         suppressUiUpdates = false
     }
 

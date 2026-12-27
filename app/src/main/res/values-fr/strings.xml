@@ -102,4 +102,8 @@
     <string name="companion_role_denied">Rôle de compagnon d\'appel refusé : le correctif haut-parleur ne peut pas fonctionner sans lui.</string>
     <string name="companion_role_unavailable">Cette version d\'Android ne prend pas en charge le rôle de compagnon d\'appel.</string>
     <string name="companion_disable_hint">Pour révoquer : Réglages système → Applications → Applications par défaut → Compagnon d\'appel.</string>
+    <string name="setting_a11y">Assistante d\'écran : appuie sur le bouton haut-parleur de l\'écran d\'appel (correctif haut-parleur)</string>
+    <string name="a11y_service_label">Assistant haut-parleur Ambre</string>
+    <string name="a11y_service_description">Appuie sur le bouton haut-parleur de l\'écran d\'appel du téléphone lorsque l\'écoute-bébé l\'a demandé. Aucune donnée n\'est collectée ni partagée.</string>
+    <string name="a11y_enable_instructions">Activez « Assistant haut-parleur Ambre » dans les réglages d\'accessibilité, puis revenez ici.</string>
 </resources>

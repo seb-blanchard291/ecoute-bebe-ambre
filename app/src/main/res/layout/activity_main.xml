@@ -127,6 +127,13 @@
                 android:text="@string/setting_companion" />
 
             <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_a11y"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_a11y" />
+
+            <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switch_nextspk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

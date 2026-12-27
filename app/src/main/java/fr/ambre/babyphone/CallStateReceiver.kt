@@ -63,6 +63,13 @@ class CallStateReceiver : BroadcastReceiver() {
             return
         }
 
+        if (Prefs.speakerForNextCall(context)) {
+            audioManager.setSpeakerphoneOn(true)
+            Diagnostics.log(
+                "pre-answer speaker attempt: " + Diagnostics.audioState(audioManager)
+            )
+        }
+
         Diagnostics.log("answering: acceptRingingCall")
         val telecomManager = context.getSystemService(Context.TELECOM_SERVICE) as TelecomManager
         telecomManager.acceptRingingCall()

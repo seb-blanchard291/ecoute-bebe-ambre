@@ -25,7 +25,10 @@ Les numéros approuvés sont comparés au numéro de l'appelant avec la comparai
 
 Lorsque le haut-parleur est demandé (`SPK ON` ou `NEXTSPK ON`), l'app force le son vers le haut-parleur du téléphone : elle coupe d'abord le Bluetooth en cours (écouteurs connectés à proximité de l'unité enfant compris), puis essaie plusieurs mécanismes de routage en escalade, dont l'API « communication device » d'Android 12+, jusqu'à ce que le haut-parleur soit effectivement actif.
 
-Sur certaines ROMs (/e/OS récent inclus), la pile téléphonie ignore ces mécanismes tiers : l'app propose alors un **« compagnon de routage d'appel »** (interrupteur dédié dans l'écran principal). Après acceptation du rôle système (*Call companion*), l'app est liée aux appels et route le son avec l'API officielle `setAudioRoute` du système, qui a priorité sur toutes les autres.
+Sur certaines ROMs (/e/OS récent inclus), la pile téléphonie ignore ces mécanismes tiers : l'app propose alors deux contournements :
+
+1. **« Compagnon de routage d'appel »** : après acceptation du rôle système (*Call companion*), l'app est liée aux appels et route le son avec l'API officielle `setAudioRoute`. (Disponible selon les ROMs.)
+2. **« Assistante d'écran »** : un service d'accessibilité, à activer dans les réglages d'accessibilité du téléphone, repère l'écran d'appel du composeur et appuie lui-même sur son bouton haut-parleur. Aucune donnée n'est collectée ; l'écran du téléphone s'allume pendant les appels décrochés.
 
 ## Commandes SMS
 
