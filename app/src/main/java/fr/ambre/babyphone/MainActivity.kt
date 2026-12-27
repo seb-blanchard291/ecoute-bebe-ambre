@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var approvedListEmpty: TextView
     private lateinit var numberInput: EditText
     private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
+    private lateinit var diagLog: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -123,10 +124,26 @@ class MainActivity : AppCompatActivity() {
         }
 
         buildCommandsList()
+        setupDiagnostics()
         showAppropriateScreen()
 
         if (!Prefs.languageChosen(this)) {
             showLanguageDialog()
+        }
+    }
+
+    private fun setupDiagnostics() {
+        diagLog = findViewById(R.id.diag_log)
+        refreshDiagnostics()
+        findViewById<Button>(R.id.diag_copy_button).setOnClickListener {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            clipboard.setPrimaryClip(
+                android.content.ClipData.newPlainText(
+                    "Ambre audio diagnostics",
+                    Diagnostics.snapshot().joinToString(separator = "\n")
+                )
+            )
+            Toast.makeText(this, R.string.diag_copied, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -194,6 +211,13 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         refreshApprovedList()
         loadSettingsIntoUi()
+        if (::diagLog.isInitialized) {
+            refreshDiagnostics()
+        }
+    }
+
+    private fun refreshDiagnostics() {
+        diagLog.text = Diagnostics.snapshot().reversed().joinToString(separator = "\n")
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

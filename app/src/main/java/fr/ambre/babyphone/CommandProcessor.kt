@@ -46,7 +46,7 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
     private fun spk(args: List<String>): String {
         val value = parseOnOff(args)
             ?: return context.getString(R.string.sms_invalid_argument, "SPK ON/OFF")
-        val applied = SpeakerController.setSpeaker(context, value, requireCall = true)
+        val applied = SpeakerController.setSpeaker(context, value, requireCall = true, source = "sms")
         if (!applied) {
             return context.getString(R.string.sms_not_in_call)
         }
@@ -159,10 +159,11 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             busyBehavior,
             nextSpk,
             approvedCount
-        )
+        ) + "\n---\n" + Diagnostics.tail(SMS_STATUS_DIAG_LINES).joinToString(separator = "\n")
     }
 
     companion object {
         private val WHITESPACE = Regex("\\s+")
+        private const val SMS_STATUS_DIAG_LINES = 8
     }
 }

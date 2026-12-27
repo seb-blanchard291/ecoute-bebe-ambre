@@ -94,4 +94,7 @@
     <string name="cmd_desc_status">batterie, réseau, état de l\'app</string>
     <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
     <string name="cmd_desc_autoanswer">décrochage automatique</string>
+    <string name="diag_title">Diagnostic audio (build de test)</string>
+    <string name="diag_copy">Copier le journal</string>
+    <string name="diag_copied">Journal copié.</string>
 </resources>
