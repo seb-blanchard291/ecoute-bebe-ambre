@@ -21,6 +21,10 @@ Au premier lancement, l'app demande de choisir un **PIN** : il protège toutes l
 
 Les numéros approuvés sont comparés au numéro de l'appelant avec la comparaison téléphone d'Android (`PhoneNumberUtils.compare`) : `0612 34 56 78`, `+33612345678` et `33612345678` désignent le même numéro, quel que soit le format saisi (le `+` est conservé dans la liste).
 
+### Haut-parleur et Bluetooth
+
+Lorsque le haut-parleur est demandé (`SPK ON` ou `NEXTSPK ON`), l'app force le son vers le haut-parleur du téléphone : elle coupe d'abord le Bluetooth en cours (écouteurs connectés à proximité de l'unité enfant compris), puis essaie plusieurs mécanismes de routage en escalade, dont l'API « communication device » d'Android 12+, jusqu'à ce que le haut-parleur soit effectivement actif.
+
 ## Commandes SMS
 
 Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et `HELP` sont équivalents, ainsi que `on`/`ON`/`Oui`). Une commande sans PIN valide en tête de message est ignorée silencieusement. Tout numéro connaissant le PIN peut exécuter une commande.
