@@ -31,9 +31,11 @@ object Diagnostics {
         return "mode=${modeName(audioManager.mode)} $speaker$bluetooth"
     }
 
+    private const val MODE_RINGING = 1
+
     fun modeName(mode: Int): String = when (mode) {
         AudioManager.MODE_NORMAL -> "NORMAL"
-        AudioManager.MODE_RINGING -> "RINGING"
+        MODE_RINGING -> "RINGING"
         AudioManager.MODE_IN_CALL -> "IN_CALL"
         AudioManager.MODE_IN_COMMUNICATION -> "IN_COMMUNICATION"
         else -> "UNKNOWN($mode)"

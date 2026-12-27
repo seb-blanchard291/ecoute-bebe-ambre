@@ -2,6 +2,9 @@ package fr.ambre.babyphone
 
 import android.Manifest
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
@@ -136,9 +139,9 @@ class MainActivity : AppCompatActivity() {
         diagLog = findViewById(R.id.diag_log)
         refreshDiagnostics()
         findViewById<Button>(R.id.diag_copy_button).setOnClickListener {
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(
-                android.content.ClipData.newPlainText(
+                ClipData.newPlainText(
                     "Ambre audio diagnostics",
                     Diagnostics.snapshot().joinToString(separator = "\n")
                 )
