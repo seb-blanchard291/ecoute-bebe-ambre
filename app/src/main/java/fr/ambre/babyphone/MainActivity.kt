@@ -2,6 +2,7 @@ package fr.ambre.babyphone
 
 import android.Manifest
 import android.app.Activity
+import android.app.role.RoleManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.ContactsContract
 import android.text.InputType
@@ -55,11 +57,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var contactsRadio: RadioButton
     private lateinit var starredRadio: RadioButton
     private lateinit var busyAnswerSwitch: SwitchCompat
+    private lateinit var companionSwitch: SwitchCompat
     private lateinit var nextSpkSwitch: SwitchCompat
     private lateinit var approvedListContainer: LinearLayout
     private lateinit var approvedListEmpty: TextView
     private lateinit var numberInput: EditText
     private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
+    private lateinit var roleLauncher: ActivityResultLauncher<Intent>
     private lateinit var diagLog: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,6 +83,7 @@ class MainActivity : AppCompatActivity() {
         contactsRadio = findViewById(R.id.radio_contacts)
         starredRadio = findViewById(R.id.radio_starred)
         busyAnswerSwitch = findViewById(R.id.switch_busy_answer)
+        companionSwitch = findViewById(R.id.switch_companion)
         nextSpkSwitch = findViewById(R.id.switch_nextspk)
         approvedListContainer = findViewById(R.id.approved_list_container)
         approvedListEmpty = findViewById(R.id.approved_list_empty)
@@ -92,6 +97,22 @@ class MainActivity : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 handlePickedContact(result.data?.data)
+            }
+        }
+
+        roleLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) {
+            val held = companionRoleHeld()
+            suppressUiUpdates = true
+            companionSwitch.isChecked = held
+            suppressUiUpdates = false
+            if (held) {
+                Diagnostics.log("COMPANION role granted")
+                Toast.makeText(this, R.string.companion_role_granted, Toast.LENGTH_SHORT).show()
+            } else {
+                Diagnostics.log("COMPANION role denied")
+                Toast.makeText(this, R.string.companion_role_denied, Toast.LENGTH_LONG).show()
             }
         }
 
@@ -115,6 +136,18 @@ class MainActivity : AppCompatActivity() {
         busyAnswerSwitch.setOnCheckedChangeListener { _, checked ->
             if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setAnswerNewCallWhenBusy(this, checked)
+        }
+        companionSwitch.isChecked = companionRoleHeld()
+        companionSwitch.setOnCheckedChangeListener { _, checked ->
+            if (suppressUiUpdates) return@setOnCheckedChangeListener
+            if (checked) {
+                requestCompanionRole()
+            } else {
+                Toast.makeText(this, R.string.companion_disable_hint, Toast.LENGTH_LONG).show()
+                suppressUiUpdates = true
+                companionSwitch.isChecked = companionRoleHeld()
+                suppressUiUpdates = false
+            }
         }
         nextSpkSwitch.setOnCheckedChangeListener { _, checked ->
             if (suppressUiUpdates) return@setOnCheckedChangeListener
@@ -309,6 +342,26 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun companionRoleHeld(): Boolean {
+        if (Build.VERSION.SDK_INT < 29) return false
+        val roleManager = getSystemService(RoleManager::class.java) ?: return false
+        return roleManager.isRoleHeld(RoleManager.ROLE_CALL_COMPANION)
+    }
+
+    private fun requestCompanionRole() {
+        if (Build.VERSION.SDK_INT < 29) {
+            Toast.makeText(this, R.string.companion_role_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+        val roleManager = getSystemService(RoleManager::class.java)
+        if (roleManager == null || !roleManager.isRoleAvailable(RoleManager.ROLE_CALL_COMPANION)) {
+            Toast.makeText(this, R.string.companion_role_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+        val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_COMPANION)
+        roleLauncher.launch(intent)
+    }
+
     private fun launchContactPicker() {
         val intent = Intent(
             Intent.ACTION_PICK,
@@ -401,6 +454,7 @@ class MainActivity : AppCompatActivity() {
         everyoneRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_ALL
         contactsRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_CONTACTS
         starredRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_STARRED
+        companionSwitch.isChecked = companionRoleHeld()
         suppressUiUpdates = false
     }
 

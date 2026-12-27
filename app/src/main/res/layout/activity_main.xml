@@ -120,6 +120,13 @@
                 android:text="@string/setting_busy_answer" />
 
             <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_companion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/setting_companion" />
+
+            <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switch_nextspk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

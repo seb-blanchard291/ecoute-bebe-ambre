@@ -97,4 +97,9 @@
     <string name="diag_title">Diagnostic audio (build de test)</string>
     <string name="diag_copy">Copier le journal</string>
     <string name="diag_copied">Journal copié.</string>
+    <string name="setting_companion">Compagnon de routage d\'appel (correctif haut-parleur)</string>
+    <string name="companion_role_granted">Compagnon d\'appel activé.</string>
+    <string name="companion_role_denied">Rôle de compagnon d\'appel refusé : le correctif haut-parleur ne peut pas fonctionner sans lui.</string>
+    <string name="companion_role_unavailable">Cette version d\'Android ne prend pas en charge le rôle de compagnon d\'appel.</string>
+    <string name="companion_disable_hint">Pour révoquer : Réglages système → Applications → Applications par défaut → Compagnon d\'appel.</string>
 </resources>

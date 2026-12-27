@@ -97,4 +97,9 @@
     <string name="diag_title">Audio diagnostics (test build)</string>
     <string name="diag_copy">Copy log</string>
     <string name="diag_copied">Log copied.</string>
+    <string name="setting_companion">Call-routing companion (speaker fix)</string>
+    <string name="companion_role_granted">Call companion enabled.</string>
+    <string name="companion_role_denied">Call-companion role not granted: the speaker fix cannot work without it.</string>
+    <string name="companion_role_unavailable">This Android version does not support the call-companion role.</string>
+    <string name="companion_disable_hint">To revoke: system Settings → Apps → Default apps → Call companion.</string>
 </resources>

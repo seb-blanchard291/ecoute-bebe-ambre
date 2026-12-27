@@ -25,6 +25,8 @@ Les numéros approuvés sont comparés au numéro de l'appelant avec la comparai
 
 Lorsque le haut-parleur est demandé (`SPK ON` ou `NEXTSPK ON`), l'app force le son vers le haut-parleur du téléphone : elle coupe d'abord le Bluetooth en cours (écouteurs connectés à proximité de l'unité enfant compris), puis essaie plusieurs mécanismes de routage en escalade, dont l'API « communication device » d'Android 12+, jusqu'à ce que le haut-parleur soit effectivement actif.
 
+Sur certaines ROMs (/e/OS récent inclus), la pile téléphonie ignore ces mécanismes tiers : l'app propose alors un **« compagnon de routage d'appel »** (interrupteur dédié dans l'écran principal). Après acceptation du rôle système (*Call companion*), l'app est liée aux appels et route le son avec l'API officielle `setAudioRoute` du système, qui a priorité sur toutes les autres.
+
 ## Commandes SMS
 
 Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et `HELP` sont équivalents, ainsi que `on`/`ON`/`Oui`). Une commande sans PIN valide en tête de message est ignorée silencieusement. Tout numéro connaissant le PIN peut exécuter une commande.

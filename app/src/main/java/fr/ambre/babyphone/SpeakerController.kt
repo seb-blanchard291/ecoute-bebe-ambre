@@ -31,6 +31,12 @@ object SpeakerController {
             return false
         }
 
+        CompanionCallService.instance?.let { companion ->
+            Diagnostics.log("SPK<$source> routing via call companion")
+            companion.setSpeakerRoute(on)
+            return true
+        }
+
         scheduleAttempts(context, on, source)
         return true
     }
