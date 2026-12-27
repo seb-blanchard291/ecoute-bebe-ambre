@@ -2,6 +2,7 @@ package fr.ambre.babyphone
 
 import android.os.Build
 import android.telecom.Call
+import android.telecom.CallAudioState
 import android.telecom.InCallService
 
 class CompanionCallService : InCallService() {
@@ -23,11 +24,11 @@ class CompanionCallService : InCallService() {
 
     fun setSpeakerRoute(on: Boolean) {
         val route = if (on) {
-            Call.ROUTE_SPEAKER
+            CallAudioState.ROUTE_SPEAKER
         } else if (Build.VERSION.SDK_INT >= 31) {
-            Call.ROUTE_WIRED_OR_EARPIECE
+            CallAudioState.ROUTE_WIRED_OR_EARPIECE
         } else {
-            Call.ROUTE_EARPIECE
+            CallAudioState.ROUTE_EARPIECE
         }
         Diagnostics.log("COMPANION setAudioRoute(${routeName(route)})")
         try {
@@ -38,10 +39,10 @@ class CompanionCallService : InCallService() {
     }
 
     private fun routeName(route: Int): String = when (route) {
-        Call.ROUTE_SPEAKER -> "SPEAKER"
-        Call.ROUTE_EARPIECE -> "EARPIECE"
-        Call.ROUTE_BLUETOOTH -> "BLUETOOTH"
-        Call.ROUTE_WIRED_OR_EARPIECE -> "WIRED_OR_EARPIECE"
+        CallAudioState.ROUTE_SPEAKER -> "SPEAKER"
+        CallAudioState.ROUTE_EARPIECE -> "EARPIECE"
+        CallAudioState.ROUTE_BLUETOOTH -> "BLUETOOTH"
+        CallAudioState.ROUTE_WIRED_OR_EARPIECE -> "WIRED_OR_EARPIECE"
         else -> "$route"
     }
 

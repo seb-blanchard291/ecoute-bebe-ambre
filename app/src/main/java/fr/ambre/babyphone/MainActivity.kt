@@ -345,7 +345,7 @@ class MainActivity : AppCompatActivity() {
     private fun companionRoleHeld(): Boolean {
         if (Build.VERSION.SDK_INT < 29) return false
         val roleManager = getSystemService(RoleManager::class.java) ?: return false
-        return roleManager.isRoleHeld(RoleManager.ROLE_CALL_COMPANION)
+        return roleManager.isRoleHeld(COMPANION_ROLE)
     }
 
     private fun requestCompanionRole() {
@@ -354,11 +354,11 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val roleManager = getSystemService(RoleManager::class.java)
-        if (roleManager == null || !roleManager.isRoleAvailable(RoleManager.ROLE_CALL_COMPANION)) {
+        if (roleManager == null || !roleManager.isRoleAvailable(COMPANION_ROLE)) {
             Toast.makeText(this, R.string.companion_role_unavailable, Toast.LENGTH_LONG).show()
             return
         }
-        val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_COMPANION)
+        val intent = roleManager.createRequestRoleIntent(COMPANION_ROLE)
         roleLauncher.launch(intent)
     }
 
@@ -492,6 +492,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val COMPANION_ROLE = "android.app.role.call_companion"
+
         private val REQUIRED_PERMISSIONS = arrayOf(
             Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.READ_CALL_LOG,
