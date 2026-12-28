@@ -9,6 +9,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
+import android.text.InputFilter
 import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
@@ -79,8 +80,12 @@ class MainActivity : AppCompatActivity() {
         approvedListEmpty = findViewById(R.id.approved_list_empty)
         numberInput = findViewById(R.id.number_input)
 
-        pinInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
-        pinConfirmInput.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        val pinInputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        pinInput.inputType = pinInputType
+        pinConfirmInput.inputType = pinInputType
+        val pinFilters = arrayOf<InputFilter>(InputFilter.LengthFilter(MAX_PIN_LENGTH), pinCharsetFilter)
+        pinInput.filters = pinFilters
+        pinConfirmInput.filters = pinFilters
 
         pickContactLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -347,6 +352,10 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.pin_too_short, Toast.LENGTH_SHORT).show()
             return
         }
+        if (!pin.matches(PIN_ALLOWED_CHARS)) {
+            Toast.makeText(this, R.string.pin_invalid_chars, Toast.LENGTH_SHORT).show()
+            return
+        }
         if (pin != confirm) {
             Toast.makeText(this, R.string.pin_mismatch, Toast.LENGTH_SHORT).show()
             return
@@ -412,5 +421,11 @@ class MainActivity : AppCompatActivity() {
         private const val PERMISSION_REQUEST_CODE = 1
         private const val CONTACTS_REQUEST_CODE = 2
         private const val MIN_PIN_LENGTH = 4
+        private const val MAX_PIN_LENGTH = 256
+        private val PIN_ALLOWED_CHARS = Regex("[A-Za-z0-9\\-_.!?@#*/:;,=~]+")
+        private val pinCharsetFilter = InputFilter { source, _, _, _, _, _ ->
+            val filtered = source.filter { it.toString().matches(PIN_ALLOWED_CHARS) }
+            if (filtered == source) null else filtered
+        }
     }
 }

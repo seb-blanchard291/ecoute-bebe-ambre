@@ -36,7 +36,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:hint="@string/pin_hint"
-                android:inputType="numberPassword" />
+                android:inputType="textPassword" />
 
             <EditText
                 android:id="@+id/pin_confirm_input"
@@ -44,7 +44,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:hint="@string/pin_confirm_hint"
-                android:inputType="numberPassword" />
+                android:inputType="textPassword" />
+
+            <TextView
+                android:id="@+id/pin_rules_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="12sp"
+                android:text="@string/pin_rules" />
 
             <Button
                 android:id="@+id/pin_save_button"

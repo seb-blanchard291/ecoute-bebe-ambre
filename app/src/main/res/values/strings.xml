@@ -8,9 +8,9 @@
     <string name="close">Close</string>
 
     <!-- PIN setup -->
-    <string name="pin_setup_title">Welcome to Ambre Baby Monitor</string>
+    <string name="pin_setup_title">🔒 Welcome to Ambre Baby Monitor</string>
     <string name="pin_setup_explanation">Choose a secret PIN. It protects the SMS commands: any SMS sent to this phone must start with this PIN to be executed (syntax: PIN COMMAND [arguments]).</string>
-    <string name="pin_change_title">Change PIN</string>
+    <string name="pin_change_title">🔒 Change PIN</string>
     <string name="pin_hint">PIN (at least 4 characters)</string>
     <string name="pin_confirm_hint">Confirm PIN</string>
     <string name="pin_save">Save</string>
@@ -68,9 +68,9 @@
     <string name="sms_status_unknown_operator">unknown</string>
     <string name="menu_language">Language</string>
     <string name="language_title">Language</string>
-    <string name="language_system">System default</string>
-    <string name="language_french">Français</string>
-    <string name="language_english">English</string>
+    <string name="language_system">📱 System default</string>
+    <string name="language_french">🇫🇷 Français</string>
+    <string name="language_english">🇬🇧 English</string>
     <string name="commands_title">SMS commands (syntax: PIN COMMAND [args], case-insensitive):</string>
     <string name="cmd_name_help">HELP</string>
     <string name="cmd_desc_help">shows this list</string>
@@ -84,4 +84,6 @@
     <string name="cmd_desc_status">battery, network, app state</string>
     <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
     <string name="cmd_desc_autoanswer">auto-answer calls</string>
+    <string name="pin_rules">PIN rules: 4 to 256 characters — letters (no accents), digits and these special characters: - _ . ! ? @ # * + / : ; , = ~ (no spaces).</string>
+    <string name="pin_invalid_chars">The PIN contains unauthorized characters.</string>
 </resources>

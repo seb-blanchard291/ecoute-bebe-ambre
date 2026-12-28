@@ -8,9 +8,9 @@
     <string name="close">Fermer</string>
 
     <!-- PIN setup -->
-    <string name="pin_setup_title">Bienvenue dans l\'Écoute-bébé Ambre</string>
+    <string name="pin_setup_title">🔒 Bienvenue dans l\'Écoute-bébé Ambre</string>
     <string name="pin_setup_explanation">Choisissez un code PIN secret. Il protège les commandes SMS : tout SMS envoyé à ce téléphone doit commencer par ce PIN pour être exécuté (syntaxe : PIN COMMANDE [arguments]).</string>
-    <string name="pin_change_title">Changer le PIN</string>
+    <string name="pin_change_title">🔒 Changer le PIN</string>
     <string name="pin_hint">PIN (au moins 4 caractères)</string>
     <string name="pin_confirm_hint">Confirmer le PIN</string>
     <string name="pin_save">Enregistrer</string>
@@ -68,9 +68,9 @@
     <string name="sms_status_unknown_operator">inconnu</string>
     <string name="menu_language">Langue</string>
     <string name="language_title">Langue</string>
-    <string name="language_system">Langue du système</string>
-    <string name="language_french">Français</string>
-    <string name="language_english">English</string>
+    <string name="language_system">📱 Langue du système</string>
+    <string name="language_french">🇫🇷 Français</string>
+    <string name="language_english">🇬🇧 English</string>
     <string name="commands_title">Commandes SMS (syntaxe : PIN COMMANDE [arguments], insensible à la casse) :</string>
     <string name="cmd_name_help">HELP</string>
     <string name="cmd_desc_help">affiche cette liste</string>
@@ -84,4 +84,6 @@
     <string name="cmd_desc_status">batterie, réseau, état de l\'app</string>
     <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
     <string name="cmd_desc_autoanswer">décrochage automatique</string>
+    <string name="pin_rules">Règles du PIN : 4 à 256 caractères — lettres (sans accents), chiffres et ces caractères spéciaux : - _ . ! ? @ # * + / : ; , = ~ (sans espaces).</string>
+    <string name="pin_invalid_chars">Le PIN contient des caractères non autorisés.</string>
 </resources>
