@@ -10,4 +10,3 @@ We require the following permissions:
 `READ_CONTACTS`: Optional. Only requested when you use the contacts-based filtering modes or add a number from the contacts picker. The contacts are only read locally, on the device.
 `RECEIVE_SMS`: This permission is required to receive the SMS commands (PIN + command).
 `SEND_SMS`: This permission is required to reply to the SMS commands (HELP, LIST, STATUS, confirmations).
-`MODIFY_AUDIO_SETTINGS`: This permission is required to turn the speakerphone on and off during a call.

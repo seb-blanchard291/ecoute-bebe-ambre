@@ -2,15 +2,11 @@ package fr.ambre.babyphone
 
 import android.Manifest
 import android.app.Activity
-import android.app.role.RoleManager
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.ContactsContract
 import android.text.InputType
@@ -57,15 +53,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var contactsRadio: RadioButton
     private lateinit var starredRadio: RadioButton
     private lateinit var busyAnswerSwitch: SwitchCompat
-    private lateinit var companionSwitch: SwitchCompat
-    private lateinit var a11ySwitch: SwitchCompat
-    private lateinit var nextSpkSwitch: SwitchCompat
     private lateinit var approvedListContainer: LinearLayout
     private lateinit var approvedListEmpty: TextView
     private lateinit var numberInput: EditText
     private lateinit var pickContactLauncher: ActivityResultLauncher<Intent>
-    private lateinit var roleLauncher: ActivityResultLauncher<Intent>
-    private lateinit var diagLog: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,9 +75,6 @@ class MainActivity : AppCompatActivity() {
         contactsRadio = findViewById(R.id.radio_contacts)
         starredRadio = findViewById(R.id.radio_starred)
         busyAnswerSwitch = findViewById(R.id.switch_busy_answer)
-        companionSwitch = findViewById(R.id.switch_companion)
-        a11ySwitch = findViewById(R.id.switch_a11y)
-        nextSpkSwitch = findViewById(R.id.switch_nextspk)
         approvedListContainer = findViewById(R.id.approved_list_container)
         approvedListEmpty = findViewById(R.id.approved_list_empty)
         numberInput = findViewById(R.id.number_input)
@@ -99,22 +87,6 @@ class MainActivity : AppCompatActivity() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 handlePickedContact(result.data?.data)
-            }
-        }
-
-        roleLauncher = registerForActivityResult(
-            ActivityResultContracts.StartActivityForResult()
-        ) {
-            val held = companionRoleHeld()
-            suppressUiUpdates = true
-            companionSwitch.isChecked = held
-            suppressUiUpdates = false
-            if (held) {
-                Diagnostics.log("COMPANION role granted")
-                Toast.makeText(this, R.string.companion_role_granted, Toast.LENGTH_SHORT).show()
-            } else {
-                Diagnostics.log("COMPANION role denied")
-                Toast.makeText(this, R.string.companion_role_denied, Toast.LENGTH_LONG).show()
             }
         }
 
@@ -139,60 +111,16 @@ class MainActivity : AppCompatActivity() {
             if (suppressUiUpdates) return@setOnCheckedChangeListener
             Prefs.setAnswerNewCallWhenBusy(this, checked)
         }
-        a11ySwitch.isChecked = a11yServiceEnabled()
-        a11ySwitch.setOnCheckedChangeListener { _, checked ->
-            if (suppressUiUpdates) return@setOnCheckedChangeListener
-            if (checked && !a11yServiceEnabled()) {
-                Toast.makeText(this, R.string.a11y_enable_instructions, Toast.LENGTH_LONG).show()
-                startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            }
-            suppressUiUpdates = true
-            a11ySwitch.isChecked = a11yServiceEnabled()
-            suppressUiUpdates = false
-        }
-        companionSwitch.isChecked = companionRoleHeld()
-        companionSwitch.setOnCheckedChangeListener { _, checked ->
-            if (suppressUiUpdates) return@setOnCheckedChangeListener
-            if (checked) {
-                requestCompanionRole()
-            } else {
-                Toast.makeText(this, R.string.companion_disable_hint, Toast.LENGTH_LONG).show()
-                suppressUiUpdates = true
-                companionSwitch.isChecked = companionRoleHeld()
-                suppressUiUpdates = false
-            }
-        }
-        nextSpkSwitch.setOnCheckedChangeListener { _, checked ->
-            if (suppressUiUpdates) return@setOnCheckedChangeListener
-            Prefs.setSpeakerForNextCall(this, checked)
-        }
-
         findViewById<Button>(R.id.add_number_button).setOnClickListener { addNumberFromInput() }
         findViewById<Button>(R.id.pick_contact_button).setOnClickListener {
             withContactsPermission { launchContactPicker() }
         }
 
         buildCommandsList()
-        setupDiagnostics()
         showAppropriateScreen()
 
         if (!Prefs.languageChosen(this)) {
             showLanguageDialog()
-        }
-    }
-
-    private fun setupDiagnostics() {
-        diagLog = findViewById(R.id.diag_log)
-        refreshDiagnostics()
-        findViewById<Button>(R.id.diag_copy_button).setOnClickListener {
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(
-                ClipData.newPlainText(
-                    "Ambre audio diagnostics",
-                    Diagnostics.snapshot().joinToString(separator = "\n")
-                )
-            )
-            Toast.makeText(this, R.string.diag_copied, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -219,8 +147,6 @@ class MainActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.commands_container)
         val commands = listOf(
             getString(R.string.cmd_name_help) to getString(R.string.cmd_desc_help),
-            getString(R.string.cmd_name_spk) to getString(R.string.cmd_desc_spk),
-            getString(R.string.cmd_name_nextspk) to getString(R.string.cmd_desc_nextspk),
             getString(R.string.cmd_name_add) to getString(R.string.cmd_desc_add),
             getString(R.string.cmd_name_remove) to getString(R.string.cmd_desc_remove),
             getString(R.string.cmd_name_list) to getString(R.string.cmd_desc_list),
@@ -260,13 +186,6 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         refreshApprovedList()
         loadSettingsIntoUi()
-        if (::diagLog.isInitialized) {
-            refreshDiagnostics()
-        }
-    }
-
-    private fun refreshDiagnostics() {
-        diagLog.text = Diagnostics.snapshot().reversed().joinToString(separator = "\n")
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -353,36 +272,6 @@ class MainActivity : AppCompatActivity() {
             arrayOf(Manifest.permission.READ_CONTACTS),
             CONTACTS_REQUEST_CODE
         )
-    }
-
-    private fun a11yServiceEnabled(): Boolean {
-        val manager = getSystemService(Context.ACCESSIBILITY_SERVICE)
-            as android.view.accessibility.AccessibilityManager
-        return manager.getEnabledAccessibilityServiceList(
-            android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_GENERIC
-        ).any {
-            it.resolveInfo.serviceInfo.packageName == packageName
-        }
-    }
-
-    private fun companionRoleHeld(): Boolean {
-        if (Build.VERSION.SDK_INT < 29) return false
-        val roleManager = getSystemService(RoleManager::class.java) ?: return false
-        return roleManager.isRoleHeld(COMPANION_ROLE)
-    }
-
-    private fun requestCompanionRole() {
-        if (Build.VERSION.SDK_INT < 29) {
-            Toast.makeText(this, R.string.companion_role_unavailable, Toast.LENGTH_LONG).show()
-            return
-        }
-        val roleManager = getSystemService(RoleManager::class.java)
-        if (roleManager == null || !roleManager.isRoleAvailable(COMPANION_ROLE)) {
-            Toast.makeText(this, R.string.companion_role_unavailable, Toast.LENGTH_LONG).show()
-            return
-        }
-        val intent = roleManager.createRequestRoleIntent(COMPANION_ROLE)
-        roleLauncher.launch(intent)
     }
 
     private fun launchContactPicker() {
@@ -472,13 +361,10 @@ class MainActivity : AppCompatActivity() {
         suppressUiUpdates = true
         autoAnswerSwitch.isChecked = Prefs.autoAnswerEnabled(this)
         busyAnswerSwitch.isChecked = Prefs.answerNewCallWhenBusy(this)
-        nextSpkSwitch.isChecked = Prefs.speakerForNextCall(this)
         approvedOnlyRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_APPROVED
         everyoneRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_ALL
         contactsRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_CONTACTS
         starredRadio.isChecked = Prefs.answerMode(this) == Prefs.MODE_STARRED
-        companionSwitch.isChecked = companionRoleHeld()
-        a11ySwitch.isChecked = a11yServiceEnabled()
         suppressUiUpdates = false
     }
 
@@ -516,8 +402,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val COMPANION_ROLE = "android.app.role.call_companion"
-
         private val REQUIRED_PERMISSIONS = arrayOf(
             Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.READ_CALL_LOG,

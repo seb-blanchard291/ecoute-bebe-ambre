@@ -21,8 +21,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
 
         return when (action) {
             "HELP" -> help()
-            "SPK" -> spk(args)
-            "NEXTSPK" -> nextspk(args)
             "ADD" -> add(args)
             "REMOVE" -> remove(args)
             "LIST" -> list()
@@ -41,29 +39,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             "OFF", "NON", "0", "FALSE" -> false
             else -> null
         }
-    }
-
-    private fun spk(args: List<String>): String {
-        val value = parseOnOff(args)
-            ?: return context.getString(R.string.sms_invalid_argument, "SPK ON/OFF")
-        val applied = SpeakerController.setSpeaker(context, value, requireCall = true, source = "sms")
-        if (!applied) {
-            return context.getString(R.string.sms_not_in_call)
-        }
-        return if (value) {
-            context.getString(R.string.sms_spk_on)
-        } else {
-            context.getString(R.string.sms_spk_off)
-        }
-    }
-
-    private fun nextspk(args: List<String>): String {
-        val value = parseOnOff(args)
-            ?: return context.getString(R.string.sms_invalid_argument, "NEXTSPK ON/OFF")
-        Prefs.setSpeakerForNextCall(context, value)
-        return context.getString(
-            if (value) R.string.sms_nextspk_on else R.string.sms_nextspk_off
-        )
     }
 
     private fun add(args: List<String>): String {
@@ -141,11 +116,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
         } else {
             context.getString(R.string.sms_status_busy_ignore)
         }
-        val nextSpk = if (Prefs.speakerForNextCall(context)) {
-            context.getString(R.string.sms_status_on)
-        } else {
-            context.getString(R.string.sms_status_off)
-        }
         val approvedCount = Prefs.approvedNumbers(context).size
 
         return context.getString(
@@ -157,13 +127,11 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             autoAnswer,
             answerMode,
             busyBehavior,
-            nextSpk,
             approvedCount
-        ) + "\n---\n" + Diagnostics.tail(SMS_STATUS_DIAG_LINES).joinToString(separator = "\n")
+        )
     }
 
     companion object {
         private val WHITESPACE = Regex("\\s+")
-        private const val SMS_STATUS_DIAG_LINES = 8
     }
 }

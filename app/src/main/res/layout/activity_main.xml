@@ -119,27 +119,6 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/setting_busy_answer" />
 
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_companion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/setting_companion" />
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_a11y"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/setting_a11y" />
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switch_nextspk"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/setting_nextspk" />
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -203,27 +182,6 @@
                 android:layout_marginTop="4dp"
                 android:orientation="vertical" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/diag_title" />
-
-            <TextView
-                android:id="@+id/diag_log"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="monospace"
-                android:textSize="11sp"
-                android:textIsSelectable="true" />
-
-            <Button
-                android:id="@+id/diag_copy_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/diag_copy" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

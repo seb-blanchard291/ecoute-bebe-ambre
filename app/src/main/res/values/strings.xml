@@ -24,7 +24,6 @@
     <string name="setting_answer_mode">Which incoming calls are auto-answered</string>
     <string name="setting_answer_mode_approved">Approved numbers only</string>
     <string name="setting_answer_mode_everyone">All numbers</string>
-    <string name="setting_nextspk">Speakerphone for the next call</string>
 
     <!-- Approved numbers -->
     <string name="approved_numbers_title">Approved numbers</string>
@@ -37,14 +36,9 @@
     <!-- SMS commands hint -->
 
     <!-- SMS replies -->
-    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nSPK ON/OFF — speaker of current call\nNEXTSPK ON/OFF — speaker of next call\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls</string>
+    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls</string>
     <string name="sms_unknown_command">Unknown command: %1$s. Send PIN HELP for the list.</string>
     <string name="sms_invalid_argument">Invalid usage. Expected: %1$s</string>
-    <string name="sms_not_in_call">No call in progress; the speaker setting applies only during a call.</string>
-    <string name="sms_spk_on">Speaker enabled for the current call.</string>
-    <string name="sms_spk_off">Speaker disabled for the current call.</string>
-    <string name="sms_nextspk_on">Speaker will be enabled for the next call.</string>
-    <string name="sms_nextspk_off">Speaker will not be enabled for the next call.</string>
     <string name="sms_added">Number %1$s added to approved numbers.</string>
     <string name="sms_removed">Number %1$s removed from approved numbers.</string>
     <string name="sms_remove_failed">Could not remove number %1$s.</string>
@@ -52,7 +46,7 @@
     <string name="sms_list_empty">No approved number.</string>
     <string name="sms_autoanswer_on">Auto-answer enabled.</string>
     <string name="sms_autoanswer_off">Auto-answer disabled.</string>
-    <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nIf call in progress: %7$s\nSpeaker next call: %8$s\nApproved numbers: %9$d</string>
+    <string name="sms_status">Battery: %1$d%% (%2$s)\nNetwork: %3$s\nData: %4$s\nAuto-answer: %5$s (%6$s)\nIf call in progress: %7$s\nApproved numbers: %8$d</string>
     <string name="sms_status_charging">charging</string>
     <string name="sms_status_on_battery">on battery</string>
     <string name="sms_status_data_connected">connected</string>
@@ -80,10 +74,6 @@
     <string name="commands_title">SMS commands (syntax: PIN COMMAND [args], case-insensitive):</string>
     <string name="cmd_name_help">HELP</string>
     <string name="cmd_desc_help">shows this list</string>
-    <string name="cmd_name_spk">SPK ON/OFF</string>
-    <string name="cmd_desc_spk">speaker of the current call</string>
-    <string name="cmd_name_nextspk">NEXTSPK ON/OFF</string>
-    <string name="cmd_desc_nextspk">speaker for the next call</string>
     <string name="cmd_name_add">ADD number</string>
     <string name="cmd_desc_add">approve a number</string>
     <string name="cmd_name_remove">REMOVE number</string>
@@ -94,16 +84,4 @@
     <string name="cmd_desc_status">battery, network, app state</string>
     <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
     <string name="cmd_desc_autoanswer">auto-answer calls</string>
-    <string name="diag_title">Audio diagnostics (test build)</string>
-    <string name="diag_copy">Copy log</string>
-    <string name="diag_copied">Log copied.</string>
-    <string name="setting_companion">Call-routing companion (speaker fix)</string>
-    <string name="companion_role_granted">Call companion enabled.</string>
-    <string name="companion_role_denied">Call-companion role not granted: the speaker fix cannot work without it.</string>
-    <string name="companion_role_unavailable">This Android version does not support the call-companion role.</string>
-    <string name="companion_disable_hint">To revoke: system Settings → Apps → Default apps → Call companion.</string>
-    <string name="setting_a11y">Screen assistant: taps the speaker button of the in-call screen (speaker fix)</string>
-    <string name="a11y_service_label">Ambre speaker assistant</string>
-    <string name="a11y_service_description">Taps the speaker button of the phone in-call screen when the baby monitor asked for the speaker. No data is collected or shared.</string>
-    <string name="a11y_enable_instructions">Enable "Ambre speaker assistant" in the accessibility settings, then come back.</string>
 </resources>

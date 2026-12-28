@@ -7,8 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
 import android.provider.ContactsContract
 import android.telecom.TelecomManager
 import android.telephony.PhoneNumberUtils
@@ -19,92 +17,37 @@ class CallStateReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val state = intent.getStringExtra(TelephonyManager.EXTRA_STATE) ?: return
-        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        if (state != TelephonyManager.EXTRA_STATE_RINGING) return
 
-        when (state) {
-            TelephonyManager.EXTRA_STATE_RINGING -> maybeAnswerCall(context, intent, audioManager)
-            TelephonyManager.EXTRA_STATE_OFFHOOK -> {
-                Diagnostics.log(
-                    "CALL OFFHOOK nextspk=${Prefs.speakerForNextCall(context)} " +
-                        Diagnostics.audioState(audioManager)
-                )
-                if (Prefs.speakerForNextCall(context)) {
-                    scheduleSpeakerEnable(context)
-                }
-            }
-            TelephonyManager.EXTRA_STATE_IDLE -> {
-                Diagnostics.log("CALL IDLE " + Diagnostics.audioState(audioManager))
-                scheduleSpeakerDisable(context)
-            }
-        }
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        maybeAnswerCall(context, intent, audioManager)
     }
 
     private fun maybeAnswerCall(context: Context, intent: Intent, audioManager: AudioManager) {
         val incoming = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER)
-        Diagnostics.log(
-            "CALL RINGING from=${Diagnostics.maskNumber(incoming)} " +
-                Diagnostics.audioState(audioManager)
-        )
 
-        if (!Prefs.autoAnswerEnabled(context)) {
-            Diagnostics.log("answering skipped: auto-answer off")
-            return
-        }
+        if (!Prefs.autoAnswerEnabled(context)) return
 
         val callInProgress = audioManager.mode == AudioManager.MODE_IN_CALL ||
             audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
-        if (callInProgress && !Prefs.answerNewCallWhenBusy(context)) {
-            Diagnostics.log("answering skipped: call already in progress")
-            return
-        }
+        if (callInProgress && !Prefs.answerNewCallWhenBusy(context)) return
 
-        if (!numberMatches(context, incoming)) {
-            Diagnostics.log("answering skipped: caller not allowed")
-            return
-        }
+        if (!numberMatches(context, incoming)) return
 
-        if (Prefs.speakerForNextCall(context)) {
-            audioManager.setSpeakerphoneOn(true)
-            Diagnostics.log(
-                "pre-answer speaker attempt: " + Diagnostics.audioState(audioManager)
-            )
-        }
-
-        Diagnostics.log("answering: acceptRingingCall")
         val telecomManager = context.getSystemService(Context.TELECOM_SERVICE) as TelecomManager
         telecomManager.acceptRingingCall()
     }
 
     private fun numberMatches(context: Context, incoming: String?): Boolean {
         return when (Prefs.answerMode(context)) {
-            Prefs.MODE_ALL -> {
-                Diagnostics.log("filter mode=all -> allowed")
-                true
-            }
-            Prefs.MODE_CONTACTS -> {
-                val match = isInAnyContact(context, incoming)
-                Diagnostics.log("filter mode=contacts -> $match")
-                match
-            }
-            Prefs.MODE_STARRED -> {
-                val match = isStarredContact(context, incoming)
-                Diagnostics.log("filter mode=starred -> $match")
-                match
-            }
+            Prefs.MODE_ALL -> true
+            Prefs.MODE_CONTACTS -> isInAnyContact(context, incoming)
+            Prefs.MODE_STARRED -> isStarredContact(context, incoming)
             else -> {
-                if (incoming.isNullOrEmpty()) {
-                    Diagnostics.log("filter mode=approved -> no caller number in broadcast")
-                    return false
-                }
-                val approved = Prefs.approvedNumbers(context)
-                val match = approved.firstOrNull {
+                if (incoming.isNullOrEmpty()) return false
+                Prefs.approvedNumbers(context).any {
                     PhoneNumberUtils.compare(context, it, incoming)
                 }
-                Diagnostics.log(
-                    "filter mode=approved from=${Diagnostics.maskNumber(incoming)} " +
-                        "-> ${if (match != null) "allowed ($match)" else "denied (${approved.size} stored)"}"
-                )
-                match != null
             }
         }
     }
@@ -150,23 +93,4 @@ class CallStateReceiver : BroadcastReceiver() {
             context,
             Manifest.permission.READ_CONTACTS
         ) == PackageManager.PERMISSION_GRANTED
-
-    private fun scheduleSpeakerEnable(context: Context) {
-        val handler = Handler(Looper.getMainLooper())
-        SpeakerController.ENABLE_ATTEMPT_DELAYS_MS.forEach { delay ->
-            handler.postDelayed({
-                SpeakerController.setSpeaker(context, true, requireCall = true, source = "nextspk")
-            }, delay)
-        }
-    }
-
-    private fun scheduleSpeakerDisable(context: Context) {
-        Handler(Looper.getMainLooper()).postDelayed({
-            SpeakerController.setSpeaker(context, false, requireCall = false, source = "hangup")
-        }, SPEAKER_OFF_DELAY_MS)
-    }
-
-    companion object {
-        private const val SPEAKER_OFF_DELAY_MS = 800L
-    }
 }

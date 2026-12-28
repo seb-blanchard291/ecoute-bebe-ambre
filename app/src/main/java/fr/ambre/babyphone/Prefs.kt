@@ -17,7 +17,6 @@ object Prefs {
     private const val KEY_ANSWER_MODE = "answer_mode"
     private const val KEY_LEGACY_ANSWER_ALL = "answer_all_callers"
     private const val KEY_BUSY_BEHAVIOR = "busy_behavior"
-    private const val KEY_NEXTSPK = "nextspk_enabled"
     private const val KEY_APPROVED = "approved_numbers"
     private const val KEY_LANGUAGE_CHOSEN = "language_chosen"
 
@@ -73,13 +72,6 @@ object Prefs {
         prefs(context).edit()
             .putString(KEY_BUSY_BEHAVIOR, if (value) "answer" else "ignore")
             .commit()
-    }
-
-    fun speakerForNextCall(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_NEXTSPK, false)
-
-    fun setSpeakerForNextCall(context: Context, value: Boolean) {
-        prefs(context).edit().putBoolean(KEY_NEXTSPK, value).commit()
     }
 
     fun approvedNumbers(context: Context): Set<String> =
