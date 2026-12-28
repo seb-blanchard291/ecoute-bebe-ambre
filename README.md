@@ -2,7 +2,11 @@
 
 Application Android libre (FOSS) d'écoute-bébé sans data : l'unité enfant est un simple téléphone Android avec une SIM. Les parents écoutent en appelant ce téléphone (décrochage automatique) et pilotent l'application par SMS.
 
-*Dérivé de [Coma Phone](https://github.com/yardenac/comaphone) (licence MIT).*
+*Dérivé de [Coma Phone](https://github.com/yardenac/comaphone) (licence MIT ; notice conservée dans LICENSE).*
+
+## Licence
+
+Licence **CC BY-NC 4.0** (Creative Commons Attribution-NonCommercial 4.0 International) : utilisation, partage et modification autorisés à des fins **non commerciales**, avec attribution. Le texte complet et la notice MIT d’origine figurent dans le fichier [LICENSE](LICENSE).
 
 ## Fonctionnement
 
@@ -30,6 +34,7 @@ Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et 
 | `ADD <numéro>` | Ajoute un numéro aux numéros approuvés |
 | `REMOVE <numéro>` | Retire un numéro des numéros approuvés |
 | `LIST` | Renvoie la liste des numéros approuvés |
+| `MODE APPROVED\|ALL\|CONTACTS\|STARRED` | Change le mode de décrochage (alias français : `TOUS`, `FAVORIS`) |
 | `STATUS` | Renvoie batterie, réseau et état de l'app |
 | `AUTOANSWER ON` / `AUTOANSWER OFF` | Active/désactive le décrochage automatique |
 

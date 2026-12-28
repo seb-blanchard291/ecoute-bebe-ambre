@@ -155,6 +155,7 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.cmd_name_add) to getString(R.string.cmd_desc_add),
             getString(R.string.cmd_name_remove) to getString(R.string.cmd_desc_remove),
             getString(R.string.cmd_name_list) to getString(R.string.cmd_desc_list),
+            getString(R.string.cmd_name_mode) to getString(R.string.cmd_desc_mode),
             getString(R.string.cmd_name_status) to getString(R.string.cmd_desc_status),
             getString(R.string.cmd_name_autoanswer) to getString(R.string.cmd_desc_autoanswer)
         )

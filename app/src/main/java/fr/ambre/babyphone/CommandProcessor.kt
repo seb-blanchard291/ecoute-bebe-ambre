@@ -24,6 +24,7 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
             "ADD" -> add(args)
             "REMOVE" -> remove(args)
             "LIST" -> list()
+            "MODE" -> mode(args)
             "STATUS" -> status()
             "AUTOANSWER" -> autoanswer(args)
             else -> context.getString(R.string.sms_unknown_command, action)
@@ -72,6 +73,37 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
         return context.getString(R.string.sms_list_header) + "\n" +
             numbers.sorted().joinToString(separator = "\n")
     }
+
+    private fun mode(args: List<String>): String {
+        val token = args.firstOrNull()?.uppercase(Locale.ROOT)
+            ?: return context.getString(R.string.sms_invalid_argument, MODE_USAGE)
+        val newMode = when (token) {
+            "APPROVED", "APPROUVE", "APPROUVER" -> Prefs.MODE_APPROVED
+            "ALL", "TOUS" -> Prefs.MODE_ALL
+            "CONTACTS", "CONTACT" -> Prefs.MODE_CONTACTS
+            "STARRED", "FAVORIS", "FAVORITES", "FAV" -> Prefs.MODE_STARRED
+            else -> return context.getString(R.string.sms_invalid_argument, MODE_USAGE)
+        }
+        Prefs.setAnswerMode(context, newMode)
+        val label = when (newMode) {
+            Prefs.MODE_ALL -> context.getString(R.string.sms_status_mode_all)
+            Prefs.MODE_CONTACTS -> context.getString(R.string.sms_status_mode_contacts)
+            Prefs.MODE_STARRED -> context.getString(R.string.sms_status_mode_starred)
+            else -> context.getString(R.string.sms_status_mode_approved)
+        }
+        val reply = context.getString(R.string.sms_mode_changed, label)
+        if ((newMode == Prefs.MODE_CONTACTS || newMode == Prefs.MODE_STARRED) &&
+            !hasContactsPermission()
+        ) {
+            return reply + "\n" + context.getString(R.string.sms_mode_needs_contacts)
+        }
+        return reply
+    }
+
+    private fun hasContactsPermission(): Boolean =
+        context.checkSelfPermission(android.Manifest.permission.READ_CONTACTS) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+
 
     private fun autoanswer(args: List<String>): String {
         val value = parseOnOff(args)
@@ -133,5 +165,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
 
     companion object {
         private val WHITESPACE = Regex("\\s+")
+        private const val MODE_USAGE = "MODE APPROVED|ALL|CONTACTS|STARRED"
     }
 }

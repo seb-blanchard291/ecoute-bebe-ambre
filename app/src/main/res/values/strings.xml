@@ -36,7 +36,7 @@
     <!-- SMS commands hint -->
 
     <!-- SMS replies -->
-    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls</string>
+    <string name="sms_help">Commands (syntax: PIN COMMAND [args]):\nHELP — this help\nADD number — approve a number\nREMOVE number — remove a number\nLIST — list approved numbers\nMODE APPROVED|ALL|CONTACTS|STARRED — answering mode\nSTATUS — battery, network, app state\nAUTOANSWER ON/OFF — auto-answer calls</string>
     <string name="sms_unknown_command">Unknown command: %1$s. Send PIN HELP for the list.</string>
     <string name="sms_invalid_argument">Invalid usage. Expected: %1$s</string>
     <string name="sms_added">Number %1$s added to approved numbers.</string>
@@ -86,4 +86,8 @@
     <string name="cmd_desc_autoanswer">auto-answer calls</string>
     <string name="pin_rules">PIN rules: 4 to 256 characters — letters (no accents), digits and these special characters: - _ . ! ? @ # * + / : ; , = ~ (no spaces).</string>
     <string name="pin_invalid_chars">The PIN contains unauthorized characters.</string>
+    <string name="sms_mode_changed">Answering mode: %1$s.</string>
+    <string name="sms_mode_needs_contacts">Warning: the Contacts permission is not granted on the child unit; contacts modes will not match until it is granted in the app.</string>
+    <string name="cmd_name_mode">MODE APPROVED|ALL|CONTACTS|STARRED</string>
+    <string name="cmd_desc_mode">change the answering mode</string>
 </resources>
