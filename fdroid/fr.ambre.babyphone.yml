@@ -1,0 +1,24 @@
+Categories:
+  - Phone & SMS
+License: GPL-3.0-or-later
+AuthorName: seb-blanchard291
+SourceCode: https://github.com/seb-blanchard291/ecoute-bebe-ambre
+IssueTracker: https://github.com/seb-blanchard291/ecoute-bebe-ambre/issues
+Name: Ambre Baby Monitor
+Summary: Auto-answering baby monitor driven by SMS
+Description: |-
+    Ambre Baby Monitor turns an old Android phone into a simple baby monitor: it automatically answers incoming calls from the parents' numbers, over the regular phone network. No internet, no account, no server.
+    The child unit is driven by password-protected SMS commands: STATUS (battery, network), AUTOANSWER on/off, MODE approved/all/contacts/starred, ADD/REMOVE/LIST for the approved numbers, HELP.
+    Choose who is answered automatically: approved numbers only, everyone, all contacts, or starred (favorite) contacts. Bilingual interface (English, French). No internet permission, no tracking, no ads.
+RepoType: git
+Repo: https://github.com/seb-blanchard291/ecoute-bebe-ambre
+Builds:
+  - versionName: 1.5.2
+    versionCode: 111
+    commit: v1.5.2
+    gradle:
+      - yes
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.5.2
+CurrentVersionCode: 111

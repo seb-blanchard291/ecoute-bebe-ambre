@@ -2,11 +2,11 @@
 
 Application Android libre (FOSS) d'écoute-bébé sans data : l'unité enfant est un simple téléphone Android avec une SIM. Les parents écoutent en appelant ce téléphone (décrochage automatique) et pilotent l'application par SMS.
 
-*Dérivé de [Coma Phone](https://github.com/yardenac/comaphone) (licence MIT ; notice conservée dans LICENSE).*
+*Dérivé de [Coma Phone](https://github.com/yardenac/comaphone) (licence MIT ; notice conservée dans LICENSE). Distribué sous GPL-3.0.*
 
 ## Licence
 
-Licence **CC BY-NC 4.0** (Creative Commons Attribution-NonCommercial 4.0 International) : utilisation, partage et modification autorisés à des fins **non commerciales**, avec attribution. Le texte complet et la notice MIT d’origine figurent dans le fichier [LICENSE](LICENSE).
+Licence **GPL-3.0 ou ultérieure** (GNU General Public License) : logiciel libre — utilisation, étude, modification et redistribution autorisées, y compris commercialement, sous les termes de la GPL. Le texte complet et la notice MIT d’origine de Coma Phone figurent dans le fichier [LICENSE](LICENSE).
 
 ## Fonctionnement
 

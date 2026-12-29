@@ -1,0 +1,1 @@
+Nouveau logo, licence GPL-3.0, commande SMS MODE pour changer le mode de décrochage, diverses finitions.

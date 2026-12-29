@@ -1,1 +1,1 @@
-FOSS baby monitor: auto-answers approved calls on speakerphone, remote control by PIN-protected SMS. No data connection needed.
+Auto-answering baby monitor over calls, controlled remotely by SMS.
