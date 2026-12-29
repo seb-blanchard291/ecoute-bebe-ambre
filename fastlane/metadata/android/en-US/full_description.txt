@@ -1,1 +1,21 @@
-Auto-answers calls on speakerphone. Always hear your friends talk, even while in a coma.
+Ambre Baby Monitor turns an old Android phone into a simple baby monitor: leave it in the child's room and it automatically answers incoming calls from the parents' numbers. You talk to your baby from your own phone, with no internet, no account and no server: everything goes over the regular phone network.
+
+The child unit is driven entirely by password-protected SMS commands, so you can control it remotely from any phone:
+
+- STATUS — battery, network and app state
+- AUTOANSWER on/off — enable or disable auto-answering
+- MODE approved/all/contacts/starred — choose which callers are answered
+- ADD / REMOVE / LIST — manage the approved numbers
+- HELP — command list
+
+Features:
+- Choose who is answered automatically: approved numbers only, everyone, all contacts, or starred (favorite) contacts
+- Option to ignore a new call while a call is already in progress
+- Smart number matching: +33 and 06 formats are equivalent
+- PIN-protected SMS commands (4 to 256 characters)
+- Bilingual interface (English, French), chosen at first launch
+- Battery and network status on demand
+
+Privacy: no internet permission at all, no tracking, no ads, no data collection. The app only uses the phone and SMS functions of the device, and contacts are read locally only if you use the contact-based answering modes.
+
+Licensed under GPL-3.0. Based on Coma Phone (MIT).

@@ -1,0 +1,21 @@
+L'Écoute-bébé Ambre transforme un vieux téléphone Android en babyphone simple : posé dans la chambre de l'enfant, il décroche automatiquement les appels des numéros des parents. Vous parlez à votre bébé depuis votre propre téléphone, sans internet, sans compte et sans serveur : tout passe par le réseau téléphonique classique.
+
+L'unité enfant se pilote entièrement par commandes SMS protégées par un PIN, pour la contrôler à distance depuis n'importe quel téléphone :
+
+- STATUS — batterie, réseau et état de l'app
+- AUTOANSWER on/off — activer ou désactiver le décrochage automatique
+- MODE approved/all/contacts/starred — choisir les appels décrochés
+- ADD / REMOVE / LIST — gérer les numéros approuvés
+- HELP — liste des commandes
+
+Fonctions :
+- Choix des appels décrochés : numéros approuvés, tous les numéros, tous les contacts ou seulement les favoris
+- Option pour ignorer un nouvel appel lorsqu'un appel est déjà en cours
+- Comparaison intelligente des numéros : +33 et 06 sont équivalents
+- Commandes SMS protégées par un PIN (4 à 256 caractères)
+- Interface bilingue (français, anglais), choisie au premier lancement
+- État batterie et réseau à la demande
+
+Confidentialité : aucune permission internet, pas de traçage, pas de publicité, aucune collecte de données. L'app n'utilise que les fonctions téléphone et SMS de l'appareil ; les contacts ne sont lus localement que si vous utilisez les modes contacts.
+
+Licence GPL-3.0. D'après Coma Phone (MIT).

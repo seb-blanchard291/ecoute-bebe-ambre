@@ -1,0 +1,1 @@
+New logo, GPL-3.0 licence, SMS command MODE to switch the answering mode, minor polish.
