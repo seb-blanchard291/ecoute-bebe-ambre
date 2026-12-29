@@ -66,7 +66,7 @@
     <string name="sms_status_busy_answer">answer new calls</string>
     <string name="sms_status_busy_ignore">ignore new calls</string>
     <string name="sms_status_unknown_operator">unknown</string>
-    <string name="menu_language">Language</string>
+    <string name="menu_language">🌍 Language</string>
     <string name="language_title">Language</string>
     <string name="language_system">📱 System default</string>
     <string name="language_french">🇫🇷 Français</string>
@@ -82,12 +82,12 @@
     <string name="cmd_desc_list">list approved numbers</string>
     <string name="cmd_name_status">STATUS</string>
     <string name="cmd_desc_status">battery, network, app state</string>
-    <string name="cmd_name_autoanswer">AUTOANSWER ON/OFF</string>
+    <string name="cmd_name_autoanswer">AUTOANSWER on/off</string>
     <string name="cmd_desc_autoanswer">auto-answer calls</string>
     <string name="pin_rules">PIN rules: 4 to 256 characters — letters (no accents), digits and these special characters: - _ . ! ? @ # * + / : ; , = ~ (no spaces).</string>
     <string name="pin_invalid_chars">The PIN contains unauthorized characters.</string>
     <string name="sms_mode_changed">Answering mode: %1$s.</string>
     <string name="sms_mode_needs_contacts">Warning: the Contacts permission is not granted on the child unit; contacts modes will not match until it is granted in the app.</string>
-    <string name="cmd_name_mode">MODE APPROVED / ALL / CONTACTS / STARRED</string>
+    <string name="cmd_name_mode">MODE approved / all / contacts / starred</string>
     <string name="cmd_desc_mode">change the answering mode</string>
 </resources>
