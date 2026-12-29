@@ -36,7 +36,7 @@
     <!-- SMS commands hint -->
 
     <!-- SMS replies -->
-    <string name="sms_help">Commandes (syntaxe : PIN COMMANDE [arguments]) :\nHELP — cette aide\nADD numéro — approuver un numéro\nREMOVE numéro — retirer un numéro\nLIST — liste des numéros approuvés\nMODE APPROVED|ALL|CONTACTS|STARRED — mode de décrochage\nSTATUS — batterie, réseau, état de l\'app\nAUTOANSWER ON/OFF — décrochage automatique</string>
+    <string name="sms_help">Commandes (syntaxe : PIN COMMANDE [arguments]) :\nHELP — cette aide\nADD numéro — approuver un numéro\nREMOVE numéro — retirer un numéro\nLIST — liste des numéros approuvés\nMODE APPROVED / ALL / CONTACTS / STARRED — mode de décrochage\nSTATUS — batterie, réseau, état de l\'app\nAUTOANSWER ON/OFF — décrochage automatique</string>
     <string name="sms_unknown_command">Commande inconnue : %1$s. Envoyez PIN HELP pour la liste.</string>
     <string name="sms_invalid_argument">Utilisation invalide. Attendu : %1$s</string>
     <string name="sms_added">Numéro %1$s ajouté aux numéros approuvés.</string>
@@ -88,6 +88,6 @@
     <string name="pin_invalid_chars">Le PIN contient des caractères non autorisés.</string>
     <string name="sms_mode_changed">Mode de décrochage : %1$s.</string>
     <string name="sms_mode_needs_contacts">Attention : la permission Contacts n’est pas accordée sur l’unité enfant ; les modes contacts ne fonctionneront pas tant qu’elle n’est pas accordée dans l’app.</string>
-    <string name="cmd_name_mode">MODE APPROVED|ALL|CONTACTS|STARRED</string>
+    <string name="cmd_name_mode">MODE APPROVED / ALL / CONTACTS / STARRED</string>
     <string name="cmd_desc_mode">change le mode de décrochage</string>
 </resources>

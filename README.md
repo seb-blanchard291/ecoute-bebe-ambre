@@ -34,7 +34,7 @@ Syntaxe : `PIN COMMANDE [arguments]`, insensible à la casse (`help`, `Help` et 
 | `ADD <numéro>` | Ajoute un numéro aux numéros approuvés |
 | `REMOVE <numéro>` | Retire un numéro des numéros approuvés |
 | `LIST` | Renvoie la liste des numéros approuvés |
-| `MODE APPROVED\|ALL\|CONTACTS\|STARRED` | Change le mode de décrochage (alias français : `TOUS`, `FAVORIS`) |
+| `MODE APPROVED / ALL / CONTACTS / STARRED` | Change le mode de décrochage (alias français : `TOUS`, `FAVORIS`) |
 | `STATUS` | Renvoie batterie, réseau et état de l'app |
 | `AUTOANSWER ON` / `AUTOANSWER OFF` | Active/désactive le décrochage automatique |
 

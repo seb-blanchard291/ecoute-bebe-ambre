@@ -165,6 +165,6 @@ class CommandProcessor(private val context: Context, private val senderNumber: S
 
     companion object {
         private val WHITESPACE = Regex("\\s+")
-        private const val MODE_USAGE = "MODE APPROVED|ALL|CONTACTS|STARRED"
+        private const val MODE_USAGE = "MODE APPROVED / ALL / CONTACTS / STARRED"
     }
 }
